@@ -3,51 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NISHCHINT — Interactive Wireframes | Team DreamProd</title>
+  <title>निश्CHINT — Interactive Editorial Wireframe | Team DreamProd</title>
   <style>
     :root {
-      --navy: #0F2942;
-      --navy-soft: #173753;
-      --teal: #0D9488;
-      --teal-dark: #0F766E;
-      --teal-pale: #F0FDFA;
-      --wood: #B88A5A;
-      --wood-dark: #8C6239;
-      --wood-light: #E9DFD3;
-      --sand: #F8F9FA;
+      --pine: #12352D;
+      --pine-mid: #1B4A3F;
+      --sage: #1F6F60;
+      --sage-dark: #165247;
+      --mist: #E7F0EC;
+      --linen: #F7F6F1;
       --card: #FFFFFF;
-      --border: #D8E0E8;
-      --slate: #1E293B;
-      --muted: #475569;
-      --green: #059669;
-      --green-pale: #ECFDF5;
-      --amber: #D97706;
-      --amber-pale: #FFFBEB;
-      --orange: #EA580C;
-      --orange-pale: #FFF7ED;
-      --red: #DC2626;
-      --red-pale: #FEF2F2;
-      --blue: #1D4ED8;
-      --blue-pale: #EFF6FF;
+      --sand: #EFECE3;
+      --gold: #D8B372;
+      --gold-deep: #A67B3E;
+      --wood: #B48453;
+      --wood-dark: #7F5832;
+      --border: #D4DDD9;
+      --ink: #1B2A26;
+      --muted: #52635E;
+      --ochre: #B87318;
+      --ochre-pale: #FDF6E9;
+      --terra: #B53D32;
+      --terra-pale: #FBF0EE;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--sand);
-      color: var(--slate);
-      line-height: 1.45;
+      background: var(--linen);
+      color: var(--ink);
+      line-height: 1.48;
     }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .dev { font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", sans-serif; }
 
-    /* Top Header */
+    /* Editorial Top Bar */
     .topbar {
-      background: var(--navy);
+      background: var(--pine);
       color: #fff;
-      border-bottom: 4px solid var(--teal);
+      border-bottom: 4px solid var(--gold);
       padding: 16px 24px;
     }
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -55,722 +53,784 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--teal); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
     }
-    .brand h1 { font-size: 20px; letter-spacing: 0.5px; line-height: 1.1; }
-    .brand p { font-size: 13px; color: #99F6E4; margin-top: 2px; }
+    .brand-title .dev { color: var(--gold); }
+    .brand-sub {
+      font-size: 13px;
+      color: #C8DBD4;
+      margin-top: 3px;
+    }
 
-    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .lang-group {
-      display: inline-flex; background: var(--navy-soft);
-      border: 1px solid #2D5270; border-radius: 8px; padding: 3px;
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lang-bar {
+      display: inline-flex;
+      background: var(--pine-mid);
+      border: 1px solid #2D5F52;
+      border-radius: 9px;
+      padding: 3px;
     }
     .lang-btn {
-      background: transparent; color: #CBD5E1; border: none;
-      padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: transparent;
+      color: #D2E3DD;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .lang-btn.active { background: var(--teal); color: #fff; }
+    .lang-btn.active { background: var(--sage); color: #fff; }
+
     .tour-btn {
-      background: #F59E0B; color: #0F2942; border: none;
-      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+      background: var(--gold);
+      color: var(--pine);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .tour-btn:hover { background: #FBBF24; }
+    .tour-btn:hover { background: #E3C285; }
 
-    /* Manageability Strip */
+    /* Trust / Manageability Bar */
     .trust-strip {
-      background: var(--teal-pale);
-      border-bottom: 1px solid #99F6E4;
-      padding: 10px 20px;
+      background: var(--mist);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--teal-dark);
+      color: var(--pine);
     }
 
-    /* Main Tabs */
-    .main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 44px; }
+    /* Main Container */
+    .main { max-width: 1220px; margin: 0 auto; padding: 22px 20px 48px; }
     .nav-tabs {
       display: flex; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
     }
     .nav-tab {
-      background: var(--card); color: var(--navy);
-      border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--card); color: var(--pine);
+      border: 1.2px solid var(--border); border-radius: 10px;
       padding: 10px 16px; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-      transition: all 0.15s ease;
+      cursor: pointer; transition: all 0.15s ease;
     }
-    .nav-tab:hover { border-color: var(--teal); }
-    .nav-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .nav-tab:hover { border-color: var(--sage); }
+    .nav-tab.active { background: var(--pine); color: #fff; border-color: var(--pine); }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Shared Cards & Pills */
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
     .card {
-      background: var(--card); border: 1.5px solid var(--border);
+      background: var(--card); border: 1.2px solid var(--border);
       border-radius: 14px; padding: 20px;
     }
-    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .card-kicker {
+      font-size: 11px; font-weight: 800; color: var(--sage);
+      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 4px;
+    }
+    .card-title { font-size: 20px; font-weight: 700; color: var(--pine); margin-bottom: 6px; }
     .card-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .state-btn {
-      background: var(--card); border: 1.5px solid var(--border); color: var(--slate);
+      background: var(--card); border: 1.2px solid var(--border); color: var(--ink);
       padding: 8px 13px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
     }
-    .state-btn:hover { border-color: var(--navy); }
-    .state-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .state-btn:hover { border-color: var(--pine); }
+    .state-btn.active { background: var(--pine); color: #fff; border-color: var(--pine); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
     /* =======================================================
-       A. SENIOR HUB (NON-TOUCH E-INK + 3 PHYSICAL BUTTONS)
+       A. DIGITAL FAMILY PHOTO FRAME HUB (TEAK WOOD + 3 BUTTONS)
        ======================================================= */
-    .hub-shell {
-      background: linear-gradient(145deg, #D9C3A8, #C4A27D);
-      border: 4px solid var(--wood-dark);
-      border-radius: 22px;
+    .teak-frame {
+      background: linear-gradient(145deg, #C79A6B, #A47344);
+      border: 5px solid var(--wood-dark);
+      border-radius: 24px;
       padding: 18px;
-      box-shadow: 0 12px 26px rgba(15, 41, 66, 0.14);
+      box-shadow: 0 16px 34px rgba(18, 53, 45, 0.16);
     }
-    .eink-screen {
-      border: 3px solid #334155;
-      border-radius: 12px;
-      padding: 20px;
-      min-height: 270px;
+    .frame-screen {
+      background: var(--linen);
+      border: 2.5px solid #5D4126;
+      border-radius: 13px;
+      overflow: hidden;
+      min-height: 315px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background 0.2s ease;
     }
-    .eink-top {
+
+    /* Standby Photo Mode */
+    .photo-view { display: flex; flex-direction: column; height: 100%; }
+    .photo-wrap { position: relative; width: 100%; height: 248px; overflow: hidden; background: #EAE5DA; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption-tag {
+      position: absolute; top: 10px; left: 12px;
+      background: rgba(18, 53, 45, 0.78); color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .photo-status-strip {
+      background: var(--linen);
+      padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .safe-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 700; color: var(--sage);
+    }
+
+    /* Alert / Non-Standby Screen Mode */
+    .alert-view {
+      padding: 18px 20px;
+      min-height: 315px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .alert-top {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 13px; font-weight: 700; color: var(--muted);
-      border-bottom: 1.5px solid rgba(30,41,59,0.14);
-      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
-    .status-badge {
+    .status-chip {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 13px; font-weight: 800; color: #fff;
-      letter-spacing: 0.4px;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; color: #fff; letter-spacing: 0.3px;
     }
-    .eink-center { text-align: center; padding: 18px 8px; }
-    .eink-icon-wrap {
-      width: 58px; height: 58px; border-radius: 50%;
-      margin: 0 auto 12px; display: grid; place-items: center;
+    .alert-body { text-align: center; padding: 14px 8px; }
+    .alert-icon {
+      width: 54px; height: 54px; border-radius: 50%;
+      margin: 0 auto 10px; display: grid; place-items: center;
     }
-    .eink-headline {
-      font-size: 26px; font-weight: 800; color: var(--navy);
-      line-height: 1.18; margin-bottom: 8px;
+    .alert-head {
+      font-size: 25px; font-weight: 800; color: var(--pine);
+      line-height: 1.18; margin-bottom: 7px;
     }
-    .eink-action {
-      font-size: 16px; font-weight: 600; color: var(--slate);
-    }
-    .voice-bubble {
-      background: rgba(255,255,255,0.88);
-      border: 1.5px solid var(--border);
+    .alert-sub { font-size: 15.5px; color: var(--ink); font-weight: 600; }
+
+    .voice-strip {
+      background: rgba(255,255,255,0.92);
+      border: 1.2px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
-      font-size: 14px; font-weight: 600; color: var(--teal-dark);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600; color: var(--sage-dark);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+
+    /* 3 Physical Tactile Buttons: ALL GOOD | REPEAT | SOS */
     .hub-buttons {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 15px;
     }
     .phys-btn {
-      border: 2px solid rgba(0,0,0,0.18);
+      border: 1.5px solid rgba(0,0,0,0.22);
       border-bottom-width: 5px;
-      border-radius: 12px;
-      padding: 15px 8px;
-      font-size: 15px; font-weight: 800; color: #fff;
+      border-radius: 11px;
+      padding: 14px 8px;
+      font-size: 15px; font-weight: 800;
       cursor: pointer; text-align: center;
       transition: transform 0.08s ease;
     }
     .phys-btn:active { transform: translateY(2px); }
-    .btn-good { background: var(--teal); }
-    .btn-repeat { background: var(--amber); }
-    .btn-sos { background: var(--red); }
-    .hub-note {
-      margin-top: 10px; font-size: 12.5px; color: #4A3520;
-      text-align: center; font-weight: 700;
+    .btn-good { background: var(--sage); color: #fff; }
+    .btn-repeat { background: var(--gold); color: var(--pine); }
+    .btn-sos { background: var(--terra); color: #fff; }
+
+    .frame-footnote {
+      margin-top: 10px; text-align: center;
+      font-size: 12px; font-weight: 700; color: #3F2914;
     }
+
+    /* Utility Info Boxes */
+    .info-box {
+      background: var(--linen); border: 1px solid var(--border);
+      border-radius: 11px; padding: 13px 15px; margin-bottom: 12px;
+    }
+    .info-box.mist { background: var(--mist); border-color: #B9D4CA; }
+    .info-box.ochre { background: var(--ochre-pale); border-color: #E8CA9B; }
+    .info-box.terra { background: var(--terra-pale); border-color: #E7B8B3; }
+    .info-box h4 { font-size: 13.5px; font-weight: 800; color: var(--pine); margin-bottom: 4px; }
+    .info-box p { font-size: 13.5px; color: var(--ink); }
+
+    .btn {
+      background: var(--pine); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.sage { background: var(--sage); }
+    .btn.terra { background: var(--terra); }
+    .btn.gold { background: var(--gold); color: var(--pine); }
+    .btn.outline { background: #fff; color: var(--pine); border: 1.2px solid var(--pine); }
 
     /* =======================================================
        B. KITCHEN HALO BEACON
        ======================================================= */
     .beacon-stage {
       display: flex; flex-direction: column; align-items: center;
-      padding: 20px 14px;
-      background: #F1F5F9; border-radius: 14px; border: 1.5px solid var(--border);
+      padding: 24px 16px;
+      background: var(--sand); border-radius: 14px; border: 1.2px solid var(--border);
     }
-    .beacon-halo {
-      width: 196px; height: 196px; border-radius: 50%;
-      background: #fff;
-      display: grid; place-items: center;
-      border: 14px solid #CBD5E1;
-      box-shadow: 0 0 0 6px rgba(203,213,225,0.28), 0 12px 24px rgba(15,41,66,0.12);
-      transition: all 0.25s ease;
-      cursor: pointer;
+    .beacon-ring {
+      width: 204px; height: 204px; border-radius: 50%;
+      background: #fff; display: grid; place-items: center;
+      border: 14px solid var(--sage);
+      box-shadow: 0 0 28px rgba(31,111,96,0.35);
+      transition: all 0.25s ease; cursor: pointer;
     }
-    .beacon-halo.halo-calm {
-      border-color: #10B981;
-      box-shadow: 0 0 28px rgba(16,185,129,0.45);
-    }
-    .beacon-halo.halo-amber {
-      border-color: #F59E0B;
-      box-shadow: 0 0 32px rgba(245,158,11,0.55);
-    }
-    .beacon-halo.halo-hazard {
-      border-color: #EA580C;
-      box-shadow: 0 0 38px rgba(234,88,12,0.65);
-    }
-    .beacon-halo.halo-red {
-      border-color: #DC2626;
-      box-shadow: 0 0 42px rgba(220,38,38,0.75);
-    }
+    .beacon-ring.b-calm { border-color: var(--sage); box-shadow: 0 0 26px rgba(31,111,96,0.38); }
+    .beacon-ring.b-amber { border-color: var(--gold-deep); box-shadow: 0 0 30px rgba(184,115,24,0.45); }
+    .beacon-ring.b-hazard { border-color: var(--ochre); box-shadow: 0 0 36px rgba(184,115,24,0.62); }
+    .beacon-ring.b-red { border-color: var(--terra); box-shadow: 0 0 40px rgba(181,61,50,0.68); }
     .beacon-core {
-      width: 128px; height: 128px; border-radius: 50%;
-      background: #F8FAFC; border: 2px solid #CBD5E1;
+      width: 132px; height: 132px; border-radius: 50%;
+      background: var(--linen); border: 2px solid var(--border);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 10px;
     }
-    .beacon-core strong { font-size: 14px; color: var(--navy); }
+    .beacon-core strong { font-size: 14px; color: var(--pine); }
     .beacon-core span { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .pause-banner {
-      margin-top: 14px; width: 100%;
-      border-radius: 10px; padding: 12px 14px;
-      font-size: 13.5px; font-weight: 700;
-      border: 1.5px solid var(--border); background: #fff;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    .pause-bar {
+      margin-top: 16px; width: 100%; background: #fff;
+      border: 1.2px solid var(--border); border-radius: 11px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .action-btn {
-      background: var(--navy); color: #fff; border: none;
-      padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
-      cursor: pointer;
-    }
-    .action-btn.teal { background: var(--teal); }
-    .action-btn.red { background: var(--red); }
-    .action-btn.amber { background: var(--amber); }
-    .action-btn.outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
 
     /* =======================================================
-       C. CAREGIVER MOBILE APP
+       C. CAREGIVER MOBILE APP (EDITORIAL PINE & LINEN)
        ======================================================= */
-    .phone-frame {
-      max-width: 390px; margin: 0 auto;
-      background: #F8FAFC;
-      border: 5px solid var(--navy);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 14px 28px rgba(15,41,66,0.16);
+    .phone {
+      max-width: 392px; margin: 0 auto;
+      background: var(--linen);
+      border: 5px solid var(--pine);
+      border-radius: 28px; overflow: hidden;
+      box-shadow: 0 14px 28px rgba(18,53,45,0.16);
     }
     .phone-hdr {
       padding: 14px 18px; color: #fff;
       display: flex; justify-content: space-between; align-items: center;
     }
     .phone-hdr h3 { font-size: 16px; font-weight: 800; }
-    .phone-hdr span { font-size: 12px; opacity: 0.92; font-weight: 600; }
-    .phone-body { padding: 16px; min-height: 410px; }
-    .app-card {
-      background: #fff; border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 13px 14px; margin-bottom: 12px;
-    }
-    .app-card h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; color: var(--navy); }
-    .app-card p { font-size: 13.5px; color: var(--slate); }
+    .phone-hdr small { font-size: 12px; opacity: 0.9; display: block; }
+    .phone-body { padding: 15px; min-height: 416px; }
 
-    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 13px; }
     .step-chip {
-      text-align: center; padding: 6px 4px; border-radius: 8px;
-      font-size: 11.5px; font-weight: 700;
-      background: #E2E8F0; color: var(--muted); cursor: pointer; border: none;
+      padding: 6px 4px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--sand); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
-    .step-chip.done { background: var(--green-pale); color: var(--green); border: 1px solid var(--green); }
-    .step-chip.active { background: var(--navy); color: #fff; }
+    .step-chip.done { background: var(--mist); color: var(--sage-dark); border-color: var(--sage); }
+    .step-chip.active { background: var(--pine); color: #fff; border-color: var(--pine); }
 
     .phone-nav {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      border-top: 1.5px solid var(--border); background: #fff;
+      border-top: 1.2px solid var(--border); background: #fff;
     }
-    .pnav-btn {
+    .pnav {
       padding: 10px 4px; border: none; background: transparent;
-      font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .pnav-btn.active { color: var(--teal-dark); background: var(--teal-pale); }
-
-    .toggle-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #fff; margin-bottom: 10px;
-    }
+    .pnav.active { color: var(--pine); background: var(--mist); }
 
     /* =======================================================
-       D. END-TO-END FLOW DIAGRAM (STOVE LEFT ON)
+       D. END-TO-END FLOW DIAGRAM
        ======================================================= */
-    .flow-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px;
+    .flow-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 920px) { .flow-row { grid-template-columns: 1fr 1fr; } }
+    .flow-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 16px; cursor: pointer;
+      transition: border-color 0.15s ease;
     }
-    @media (max-width: 960px) { .flow-grid { grid-template-columns: 1fr 1fr; } }
-    .flow-node {
-      background: #fff; border: 2px solid var(--border); border-radius: 14px;
-      padding: 16px; position: relative;
-    }
-    .flow-num {
+    .flow-card:hover { border-color: var(--sage); }
+    .flow-tag {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 8px;
+      font-size: 11.5px; font-weight: 800; color: #fff; margin-bottom: 8px;
     }
-    .flow-node h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
-    .flow-node p { font-size: 13.5px; color: var(--slate); }
+    .flow-card h4 { font-size: 16px; color: var(--pine); margin-bottom: 5px; }
+    .flow-card p { font-size: 13.5px; color: var(--ink); }
 
-    .branch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-    @media (max-width: 800px) { .branch-grid { grid-template-columns: 1fr; } }
-    .branch-box {
-      border-radius: 14px; padding: 16px 18px; border: 2px solid;
+    .paths-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 820px) { .paths-2 { grid-template-columns: 1fr; } }
+
+    .footer-bar {
+      max-width: 1220px; margin: 0 auto; padding: 14px 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
     }
 
-    /* Toast feedback */
     .toast {
       position: fixed; bottom: 18px; right: 18px;
-      background: var(--navy); color: #fff;
+      background: var(--pine); color: #fff;
       padding: 12px 18px; border-radius: 10px;
-      border-left: 5px solid var(--teal);
+      border-left: 5px solid var(--gold);
       font-size: 13.5px; font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      box-shadow: 0 10px 26px rgba(18,53,45,0.28);
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-      max-width: 360px; z-index: 99;
+      max-width: 370px; z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- TOP BAR -->
+  <!-- TOP EDITORIAL HEADER -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">N</div>
-        <div>
-          <h1>NISHCHINT — Interactive Wireframes</h1>
-          <p>Safety before care. &nbsp;|&nbsp; Team DreamProd (IIT Gandhinagar) &nbsp;|&nbsp; ProdSprint 2027</p>
-        </div>
+      <div>
+        <div class="brand-title"><span class="dev">निश्</span>CHINT <span class="serif" style="font-size:16px; font-weight:400; color:#D2E3DD; margin-left:8px;">Safety before care.</span></div>
+        <div class="brand-sub">Interactive Product Wireframe &nbsp;|&nbsp; Team DreamProd (IIT Gandhinagar) &nbsp;|&nbsp; ProdSprint 2027</div>
       </div>
-      <div class="top-controls">
-        <div class="lang-group" role="group" aria-label="Senior hub language">
+
+      <div class="controls">
+        <div class="lang-bar" role="group" aria-label="Display and voice language">
           <button class="lang-btn active" id="lang-en" onclick="setLang('en')">English</button>
           <button class="lang-btn" id="lang-ta" onclick="setLang('ta')">தமிழ்</button>
           <button class="lang-btn" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
+          <button class="lang-btn" id="lang-gu" onclick="setLang('gu')">ગુજરાતી</button>
         </div>
         <button class="tour-btn" id="btn-tour" onclick="runGuidedTour()">▶ Run Stove Demo</button>
       </div>
     </div>
   </header>
 
-  <!-- MANAGEABILITY STRIP -->
   <div class="trust-strip">
-    Target 3-minute setup &nbsp;&bull;&nbsp; No app needed for the senior &nbsp;&bull;&nbsp; No subscription for local safety &nbsp;&bull;&nbsp; Zero cameras
+    Digital family photo frame when calm &nbsp;&bull;&nbsp; Target 3-min setup &nbsp;&bull;&nbsp; No senior smartphone &nbsp;&bull;&nbsp; No subscription for local safety &nbsp;&bull;&nbsp; Zero cameras
   </div>
 
-  <!-- MAIN CONTAINER -->
   <main class="main">
-    <nav class="nav-tabs" aria-label="Wireframe sections">
-      <button class="nav-tab active" id="tab-hub" onclick="openTab('hub')">A. Senior Hub (5 States)</button>
+    <nav class="nav-tabs" aria-label="Prototype views">
+      <button class="nav-tab active" id="tab-hub" onclick="openTab('hub')">A. Family Photo Frame Hub (5 States)</button>
       <button class="nav-tab" id="tab-beacon" onclick="openTab('beacon')">B. Kitchen Beacon &amp; Cook Pause</button>
       <button class="nav-tab" id="tab-app" onclick="openTab('app')">C. Caregiver App (5 Screens)</button>
       <button class="nav-tab" id="tab-flow" onclick="openTab('flow')">D. End-to-End Stove Flow</button>
     </nav>
 
     <!-- =====================================================
-         SECTION A: SENIOR HUB (5 E-INK SCREENS + 3 BUTTONS)
+         A. DIGITAL FAMILY PHOTO FRAME HUB
          ===================================================== -->
     <section class="section active" id="sec-hub">
       <div class="pill-row">
-        <button class="state-btn active" id="hs-calm" onclick="setHubState('calm')"><span class="dot" style="background:var(--green)"></span>1. Calm / All Safe</button>
-        <button class="state-btn" id="hs-routine" onclick="setHubState('routine')"><span class="dot" style="background:var(--amber)"></span>2. Routine (Medicine)</button>
-        <button class="state-btn" id="hs-hazard" onclick="setHubState('hazard')"><span class="dot" style="background:var(--orange)"></span>3. Hazard (Stove On)</button>
-        <button class="state-btn" id="hs-emergency" onclick="setHubState('emergency')"><span class="dot" style="background:var(--red)"></span>4. Emergency (Calls)</button>
-        <button class="state-btn" id="hs-resolved" onclick="setHubState('resolved')"><span class="dot" style="background:var(--teal)"></span>5. Confirmed Safe</button>
+        <button class="state-btn active" id="hs-calm" onclick="setHubState('calm')"><span class="dot" style="background:var(--sage)"></span>1. Family Photos / Safe</button>
+        <button class="state-btn" id="hs-routine" onclick="setHubState('routine')"><span class="dot" style="background:var(--gold-deep)"></span>2. Routine Check</button>
+        <button class="state-btn" id="hs-hazard" onclick="setHubState('hazard')"><span class="dot" style="background:var(--ochre)"></span>3. Hazard (Stove On)</button>
+        <button class="state-btn" id="hs-emergency" onclick="setHubState('emergency')"><span class="dot" style="background:var(--terra)"></span>4. Emergency (Calls*)</button>
+        <button class="state-btn" id="hs-resolved" onclick="setHubState('resolved')"><span class="dot" style="background:var(--sage)"></span>5. Confirmed Safe</button>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Interactive Non-Touch Teak E-Ink Hub -->
-        <div class="hub-shell">
-          <div class="eink-screen" id="eink-screen" style="background: var(--green-pale);">
-            <div class="eink-top">
-              <span id="hub-clock">TUE &bull; 8:15 AM</span>
-              <span class="status-badge" id="hub-badge" style="background: var(--green);">✓ ALL SAFE</span>
+        <!-- Teak Wood Digital Family Photo Frame Hub -->
+        <div class="teak-frame">
+          <div class="frame-screen" id="frame-screen">
+            <!-- Standby Photo View -->
+            <div class="photo-view" id="view-photo">
+              <div class="photo-wrap">
+                <img src="data:image/jpeg;base64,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" alt="Illustrative Indian family photograph on tabletop display" />
+                <span class="photo-caption-tag" id="photo-tag">Family album &bull; Meera, Ananya &amp; Kavya</span>
+              </div>
+              <div class="photo-status-strip">
+                <span class="safe-pill" id="standby-safe-txt">✓ No active alerts</span>
+                <span style="font-size:12.5px; color:var(--muted); font-weight:600;" id="standby-sub">Offline safety active</span>
+              </div>
             </div>
-            <div class="eink-center">
-              <div class="eink-icon-wrap" id="hub-icon" style="background: var(--green);"></div>
-              <div class="eink-headline" id="hub-headline">Home Is Safe</div>
-              <div class="eink-action" id="hub-action">Stove off &bull; Geyser off &bull; Door bolted</div>
-            </div>
-            <div class="voice-bubble" id="hub-voice">
-              <span>🔊</span><span id="hub-voice-txt">Calm standby — zero cameras, offline local safety active.</span>
+
+            <!-- Alert / Verification View -->
+            <div class="alert-view" id="view-alert" style="display:none;">
+              <div class="alert-top">
+                <span id="hub-clock">TUE &bull; 8:15 AM</span>
+                <span class="status-chip" id="hub-badge" style="background:var(--ochre);">⚠ HAZARD</span>
+              </div>
+              <div class="alert-body">
+                <div class="alert-icon" id="hub-icon" style="background:var(--ochre);"></div>
+                <div class="alert-head serif" id="hub-head">CHECK KITCHEN STOVE</div>
+                <div class="alert-sub" id="hub-sub">Hot for 20 min &bull; Turn off stove &amp; press ALL GOOD</div>
+              </div>
+              <div class="voice-strip">
+                <span id="hub-voice-txt">🔊 Family voice (Ananya): "Maa, please check the kitchen gas stove."</span>
+                <button class="btn sage" style="padding:5px 10px; font-size:12px; white-space:nowrap;" onclick="speakCurrent()">Play</button>
+              </div>
             </div>
           </div>
 
-          <!-- 3 Physical Buttons Only -->
+          <!-- 3 Tactile Physical Buttons: ALL GOOD | REPEAT | SOS -->
           <div class="hub-buttons">
-            <button class="phys-btn btn-good" id="btn-all-good" onclick="pressAllGood()">ALL GOOD</button>
+            <button class="phys-btn btn-good" id="btn-good" onclick="pressAllGood()">ALL GOOD</button>
             <button class="phys-btn btn-repeat" id="btn-repeat" onclick="pressRepeat()">REPEAT</button>
             <button class="phys-btn btn-sos" id="btn-sos" onclick="pressSOS()">SOS (HOLD 3s)</button>
           </div>
-          <div class="hub-note">Non-touch glare-free display &bull; 3 physical tactile buttons only &bull; Up to 24-hr battery target</div>
+          <div class="frame-footnote">Non-touch glare-free display &bull; 3 physical buttons only &bull; Up to 24-hr battery target</div>
         </div>
 
-        <!-- Right: UX Rationale & Synced State Summary -->
+        <!-- Right Context & Voice Controls -->
         <div class="card">
-          <div class="card-title" id="hub-guide-title">Screen 1 of 5: Calm / All Safe</div>
-          <div class="card-sub" id="hub-guide-sub">Designed for low digital literacy and possible hearing loss — one message and one action per screen.</div>
+          <div class="card-kicker">Senior Experience</div>
+          <div class="card-title serif" id="hub-guide-title">Screen 1 of 5: Family Photos / Safe</div>
+          <div class="card-sub" id="hub-guide-sub">Looks like a cherished wooden family photo frame when calm — eliminating elder-tech stigma.</div>
 
-          <div class="app-card" style="border-color: var(--teal); background: var(--teal-pale);">
-            <h4>Senior-First Interaction</h4>
-            <p id="hub-guide-ux">Color is never the only signal: every state pairs a color, a bold icon, a clear status word, and a calm neutral voice prompt in English, Tamil, or Hindi.</p>
+          <div class="info-box mist">
+            <h4>Voice Preference (Warmth + Respect)</h4>
+            <p id="voice-mode-desc" style="margin-bottom:8px;"><strong>Familiar Family Voice</strong> (recorded by Ananya) is active. Calm neutral system voice is always available as a toggle/fallback.</p>
+            <button class="btn sage" id="btn-voice-toggle" onclick="toggleVoiceMode()">Switch to Neutral System Voice</button>
           </div>
 
-          <div class="app-card">
-            <h4>Free Local vs. Optional Paid Plan</h4>
-            <p id="hub-guide-plan"><strong>Included free (no subscription):</strong> Tabletop display, neutral voice, kitchen beacon halo, and automatic geyser cutoff (works offline with up to 24-hr battery target).<br><strong>Optional ₹99/month* plan:</strong> Adds cellular backup + automatic phone calls to family &amp; neighbour + remote caregiver app alerts.</p>
+          <div class="info-box">
+            <h4>Free Local Safety vs. Optional Remote Plan*</h4>
+            <p><strong>Included free (no subscription):</strong> Photo frame display, spoken alerts, kitchen beacon sync &amp; eligible geyser auto-cutoff (24-hr battery target).<br><strong>Optional ₹99/month* plan:</strong> Cellular backup calls to family &amp; neighbour + remote caregiver app alerts.</p>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-            <button class="action-btn teal" onclick="openTab('beacon')">See Synced Kitchen Beacon &rarr;</button>
-            <button class="action-btn outline" onclick="openTab('app')">See Caregiver App &rarr;</button>
+            <button class="btn sage" onclick="openTab('beacon')">See Kitchen Beacon &rarr;</button>
+            <button class="btn outline" onclick="openTab('app')">See Caregiver App &rarr;</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         SECTION B: KITCHEN BEACON & DOUBLE-TAP 2-HR COOK PAUSE
+         B. KITCHEN HALO BEACON
          ===================================================== -->
     <section class="section" id="sec-beacon">
       <div class="pill-row">
-        <button class="state-btn active" id="bs-calm" onclick="setBeaconState('calm')"><span class="dot" style="background:var(--green)"></span>Calm Night-Light</button>
-        <button class="state-btn" id="bs-amber" onclick="setBeaconState('amber')"><span class="dot" style="background:var(--amber)"></span>Amber (Routine / Cook Pause)</button>
-        <button class="state-btn" id="bs-hazard" onclick="setBeaconState('hazard')"><span class="dot" style="background:var(--orange)"></span>Orange (Stove Hazard)</button>
-        <button class="state-btn" id="bs-red" onclick="setBeaconState('red')"><span class="dot" style="background:var(--red)"></span>Red (Emergency Siren)</button>
+        <button class="state-btn active" id="bs-calm" onclick="setBeaconState('calm')"><span class="dot" style="background:var(--sage)"></span>Calm Night-Light</button>
+        <button class="state-btn" id="bs-amber" onclick="setBeaconState('amber')"><span class="dot" style="background:var(--gold-deep)"></span>2-Hr Cook Pause</button>
+        <button class="state-btn" id="bs-hazard" onclick="setBeaconState('hazard')"><span class="dot" style="background:var(--ochre)"></span>Stove Hazard</button>
+        <button class="state-btn" id="bs-red" onclick="setBeaconState('red')"><span class="dot" style="background:var(--terra)"></span>Emergency Siren</button>
       </div>
 
       <div class="grid-2">
         <div class="beacon-stage">
-          <div class="beacon-halo halo-calm" id="beacon-halo" onclick="doubleTapPause()" title="Click to toggle 2-Hr Cook Pause">
+          <div class="beacon-ring b-calm" id="beacon-ring" onclick="doubleTapPause()" title="Click to toggle 2-Hr Cook Pause">
             <div class="beacon-core">
               <strong id="beacon-word">✓ CALM</strong>
               <span id="beacon-sub">Warm kitchen night-light</span>
             </div>
           </div>
 
-          <div class="pause-banner" id="pause-banner">
+          <div class="pause-bar">
             <div>
-              <div id="pause-status" style="color:var(--navy)">Cook Pause: OFF</div>
-              <div id="pause-detail" style="font-size:12.5px; color:var(--muted); font-weight:500;">Double-tap beacon when cooking long meals or when house help visits.</div>
+              <div id="pause-status" style="font-size:14px; font-weight:800; color:var(--pine);">Cook Pause: OFF</div>
+              <div id="pause-detail" style="font-size:12.5px; color:var(--muted);">Double-tap front dome during long meals or house-help visits.</div>
             </div>
-            <button class="action-btn amber" id="btn-pause-toggle" onclick="doubleTapPause()">Double-Tap: 2-Hr Pause</button>
+            <button class="btn gold" id="btn-pause" onclick="doubleTapPause()">Double-Tap: 2-Hr Pause</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">Kitchen Halo Beacon (Plug-in 2nd Room Sync)</div>
-          <div class="card-sub">Plugs directly into a kitchen wall socket — syncs offline with the bedroom/living-room hub.</div>
+          <div class="card-kicker">2nd Room Synchronization</div>
+          <div class="card-title serif">Kitchen Halo Beacon</div>
+          <div class="card-sub">Plugs directly into a kitchen wall socket and stays synchronized offline with the tabletop family frame.</div>
 
-          <div class="app-card">
+          <div class="info-box">
             <h4>Why Two Rooms Matter</h4>
-            <p>A bedroom hub alone can be missed while cooking. Both the tabletop hub and kitchen beacon speak and glow together so the senior sees and hears warnings immediately.</p>
+            <p>A living-room photo frame alone can be missed while cooking. Both rooms glow and play the familiar voice warning together so alerts are noticed promptly.</p>
           </div>
-          <div class="app-card" style="border-color: var(--amber); background: var(--amber-pale);">
-            <h4>Double-Tap 2-Hour Cook Pause (Prevents False Alarms)</h4>
-            <p>Double-tapping the front dome silences <strong>unattended stove reminders</strong> for 2 hours during long festival cooking or maid visits — while <strong>gas-leak emergency alerts stay 100% active</strong>.</p>
+          <div class="info-box ochre">
+            <h4>Double-Tap 2-Hour Cook Pause</h4>
+            <p>Silences <strong>prolonged-stove reminders</strong> for 2 hours during festival cooking or maid visits — while <strong>suspected gas-leak emergency alerts stay active</strong>.</p>
           </div>
-          <div class="app-card">
-            <h4>Color + Icon + Word Paired</h4>
-            <p><strong>Green (✓ Calm):</strong> Night-light standby &bull; <strong>Amber (⏸ Pause / Routine):</strong> Soft glow &bull; <strong>Orange (⚠ Hazard):</strong> Pulsing ring + voice &bull; <strong>Red (🚨 Emergency):</strong> Flashing siren.</p>
+          <div class="info-box mist">
+            <h4>Color + Icon + Word Always Paired</h4>
+            <p><strong>Sage (✓ Calm):</strong> Soft night-light &bull; <strong>Gold (⏸ Pause):</strong> Steady amber glow &bull; <strong>Ochre (⚠ Hazard):</strong> Pulsing ring + voice &bull; <strong>Terracotta (🚨 Emergency):</strong> Flashing siren.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         SECTION C: CAREGIVER APP (5 SCREENS)
+         C. CAREGIVER MOBILE APP (5 SCREENS)
          ===================================================== -->
     <section class="section" id="sec-app">
       <div class="pill-row">
-        <button class="state-btn active" id="as-setup" onclick="setAppScreen('setup')">1. Setup Flow (Target 3 Min)</button>
-        <button class="state-btn" id="as-calm" onclick="setAppScreen('calm')"><span class="dot" style="background:var(--green)"></span>2. Calm Home</button>
-        <button class="state-btn" id="as-urgent" onclick="setAppScreen('urgent')"><span class="dot" style="background:var(--red)"></span>3. Urgent Alert</button>
-        <button class="state-btn" id="as-resolved" onclick="setAppScreen('resolved')"><span class="dot" style="background:var(--teal)"></span>4. Resolved Summary</button>
+        <button class="state-btn active" id="as-setup" onclick="setAppScreen('setup')">1. Setup (Target 3 Min)</button>
+        <button class="state-btn" id="as-calm" onclick="setAppScreen('calm')"><span class="dot" style="background:var(--sage)"></span>2. Calm Home</button>
+        <button class="state-btn" id="as-urgent" onclick="setAppScreen('urgent')"><span class="dot" style="background:var(--terra)"></span>3. Urgent Alert</button>
+        <button class="state-btn" id="as-resolved" onclick="setAppScreen('resolved')"><span class="dot" style="background:var(--sage)"></span>4. Resolved Summary</button>
         <button class="state-btn" id="as-settings" onclick="setAppScreen('settings')">5. Settings, Plan &amp; Health</button>
       </div>
 
       <div class="grid-2">
-        <!-- Mobile Phone Frame -->
         <div>
-          <div class="phone-frame">
-            <div class="phone-hdr" id="phone-hdr" style="background: var(--navy);">
+          <div class="phone">
+            <div class="phone-hdr" id="phone-hdr" style="background:var(--pine);">
               <div>
                 <h3 id="phone-title">Target 3-Min Setup</h3>
-                <span id="phone-sub">Caregiver phone only &bull; No senior app</span>
+                <small id="phone-sub">Caregiver phone only &bull; No senior app</small>
               </div>
-              <span id="phone-plan-pill" style="background:rgba(255,255,255,0.2); padding:4px 8px; border-radius:999px;">Backup Plan ON</span>
+              <span id="phone-plan-pill" style="background:rgba(216,179,114,0.22); color:#F2DFB8; padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:700;">Optional Plan ON*</span>
             </div>
-
             <div class="phone-body" id="phone-body"></div>
-
             <div class="phone-nav">
-              <button class="pnav-btn active" id="pnav-setup" onclick="setAppScreen('setup')">Setup</button>
-              <button class="pnav-btn" id="pnav-calm" onclick="setAppScreen('calm')">Calm</button>
-              <button class="pnav-btn" id="pnav-urgent" onclick="setAppScreen('urgent')">Alerts</button>
-              <button class="pnav-btn" id="pnav-settings" onclick="setAppScreen('settings')">Settings</button>
+              <button class="pnav active" id="pnav-setup" onclick="setAppScreen('setup')">Setup</button>
+              <button class="pnav" id="pnav-calm" onclick="setAppScreen('calm')">Calm</button>
+              <button class="pnav" id="pnav-urgent" onclick="setAppScreen('urgent')">Alerts</button>
+              <button class="pnav" id="pnav-settings" onclick="setAppScreen('settings')">Settings</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Context Card -->
         <div class="card">
-          <div class="card-title" id="app-info-title">Caregiver Screen 1 of 5: Target 3-Minute Setup</div>
-          <div class="card-sub" id="app-info-sub">Only the adult child uses the app during setup and optional remote alerts.</div>
+          <div class="card-kicker">Caregiver App (Optional Plan*)</div>
+          <div class="card-title serif" id="app-info-title">Screen 1 of 5: Target 3-Minute Setup</div>
+          <div class="card-sub" id="app-info-sub">Only the adult child uses the app for setup, family photo uploads, and optional remote alerts.</div>
 
-          <div class="app-card" style="border-color: var(--teal); background: var(--teal-pale);">
-            <h4>Calm by Default</h4>
-            <p>The app never shows activity timelines, room-movement graphs, or video feeds. It stays quiet while the senior manages routine safety independently, interrupting only when human help is genuinely needed.</p>
+          <div class="info-box mist">
+            <h4>No Activity Timelines or Surveillance</h4>
+            <p>The app never displays room-movement graphs or camera streams. It stays quiet by default so Meera keeps her privacy and independence.</p>
           </div>
-
-          <div class="app-card">
-            <h4>What Happened / What NISHCHINT Did / What You Can Do</h4>
-            <p>When an urgent alert fires on the optional ₹99/month* backup plan, every notification follows a 3-part structure so a distant child can act in seconds without panic.</p>
+          <div class="info-box">
+            <h4>Honest Status &amp; Sensor Fault Transparency</h4>
+            <p>Simulated calls report <em>"connected"</em> only when delivery is confirmed (no guaranteed response time). In Settings, test how an <strong>Unknown Sensor Status</strong> alert prevents false reassurance.</p>
           </div>
-
-          <div class="app-card">
-            <h4>Try Interactive Controls</h4>
-            <p>Step through all 4 setup screens, switch between <strong>Free Local Only</strong> and <strong>Optional ₹99/month* Backup Calls</strong> inside Settings, or tap <strong>Mark Resolved</strong> on the Urgent Alert screen.</p>
+          <div class="info-box ochre">
+            <h4>Try Live Controls</h4>
+            <p>Walk through all 4 setup steps, toggle <strong>Free Local Only</strong> vs. <strong>Optional ₹99/month* Backup Calls</strong>, or test the <strong>Sensor Fault</strong> check in Settings.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         SECTION D: END-TO-END FLOW DIAGRAM (STOVE LEFT ON)
+         D. END-TO-END FLOW DIAGRAM (STOVE LEFT ON)
          ===================================================== -->
     <section class="section" id="sec-flow">
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <div class="card-title">End-to-End Flow: Kitchen Gas Stove Left On</div>
-            <div class="card-sub" style="margin-bottom:0;">Click any stage below to preview the exact screen across Hub, Beacon, and App.</div>
+            <div class="card-kicker">End-to-End Scenario</div>
+            <div class="card-title serif">Kitchen Gas Stove Left On</div>
+            <div class="card-sub" style="margin-bottom:0;">Click any stage to jump directly to the live interactive screen.</div>
           </div>
-          <button class="action-btn teal" onclick="runGuidedTour()">▶ Animate Full Flow</button>
+          <button class="btn gold" onclick="runGuidedTour()">▶ Animate Full Flow</button>
         </div>
 
-        <div class="flow-grid">
-          <div class="flow-node" style="border-color: var(--navy); cursor:pointer;" onclick="openTab('hub'); setHubState('hazard');">
-            <span class="flow-num" style="background: var(--navy);">1. SENSE (OFFLINE)</span>
-            <h4>Gas Stove Sensor</h4>
-            <p>Detects stove staying hot past 20 minutes above the burner. Sends local wireless alert to Hub &amp; Beacon.</p>
+        <div class="flow-row">
+          <div class="flow-card" style="border-top:4px solid var(--pine);" onclick="openTab('hub'); setHubState('hazard');">
+            <span class="flow-tag" style="background:var(--pine);">1. SENSE (OFFLINE)</span>
+            <h4 class="serif">Gas Stove Sensor</h4>
+            <p>Spots stove staying hot past 20 minutes and signals the photo frame &amp; kitchen beacon locally.</p>
           </div>
-
-          <div class="flow-node" style="border-color: var(--orange); cursor:pointer;" onclick="openTab('beacon'); setBeaconState('hazard');">
-            <span class="flow-num" style="background: var(--orange);">2. ASSIST (FREE LOCAL)</span>
-            <h4>Hub + Kitchen Beacon</h4>
-            <p>Both rooms glow orange and play a calm neutral voice: <em>"Please check the kitchen stove."</em></p>
+          <div class="flow-card" style="border-top:4px solid var(--ochre);" onclick="openTab('beacon'); setBeaconState('hazard');">
+            <span class="flow-tag" style="background:var(--ochre);">2. ASSIST (FREE LOCAL)</span>
+            <h4 class="serif">Photo Frame + Beacon</h4>
+            <p>Family portrait pauses for bold warning text + familiar recorded voice across both rooms.</p>
           </div>
-
-          <div class="flow-node" style="border-color: var(--green); cursor:pointer;" onclick="openTab('hub'); setHubState('resolved');">
-            <span class="flow-num" style="background: var(--green);">3. VERIFY (LOCAL)</span>
-            <h4>5–10 Min Window</h4>
-            <p>Sensor confirms stove cools down and senior presses <strong>ALL GOOD</strong>. (For geyser, plug auto-cuts power.)</p>
+          <div class="flow-card" style="border-top:4px solid var(--sage);" onclick="openTab('hub'); setHubState('resolved');">
+            <span class="flow-tag" style="background:var(--sage);">3. VERIFY (LOCAL)</span>
+            <h4 class="serif">5–10 Min Window</h4>
+            <p>Meera turns off the stove &amp; presses <strong>ALL GOOD</strong>; sensor verifies heat clears. (Eligible plugs auto-cut.)</p>
           </div>
-
-          <div class="flow-node" style="border-color: var(--red); cursor:pointer;" onclick="openTab('app'); setAppScreen('urgent');">
-            <span class="flow-num" style="background: var(--red);">4. ESCALATE (OPTIONAL*)</span>
-            <h4>App + Phone Calls</h4>
-            <p>Only if unresolved: optional ₹99/mo* plan alerts Caregiver App and places automatic local-language calls to Family &amp; Neighbour.</p>
+          <div class="flow-card" style="border-top:4px solid var(--terra);" onclick="openTab('app'); setAppScreen('urgent');">
+            <span class="flow-tag" style="background:var(--terra);">4. ESCALATE (OPTIONAL*)</span>
+            <h4 class="serif">App + Phone Calls</h4>
+            <p>If unresolved: optional ₹99/mo* plan alerts Caregiver App &amp; calls Family + Flat 4B neighbour.</p>
           </div>
         </div>
 
-        <div class="branch-grid">
-          <div class="branch-box" style="background: var(--green-pale); border-color: var(--green);">
-            <h4 style="color: var(--green); font-size:15px; margin-bottom:6px;">✓ Path A — Senior Resolves Locally (Pilot Goal: ≥70%*)</h4>
-            <p style="font-size:14px;">Meera turns off the stove and taps <strong>ALL GOOD</strong>. Hub confirms <em>"Thank you — Home is safe."</em> Beacon returns to calm night-light. <strong>Daughter is never disturbed.</strong> Works 100% free without subscription.</p>
-            <button class="action-btn teal" style="margin-top:10px;" onclick="openTab('hub'); setHubState('resolved');">Preview Confirmed Safe Screen</button>
+        <div class="paths-2">
+          <div class="info-box mist" style="border:2px solid var(--sage); margin:0;">
+            <h4 style="color:var(--sage-dark); font-size:15px;">✓ Path A — Resolved Locally (Pilot Target: ≥70%*)</h4>
+            <p style="margin-bottom:10px;">Meera turns off the stove and taps <strong>ALL GOOD</strong>. Sensor verifies cooling; frame returns to family photos. <strong>Family is not disturbed.</strong> Works offline with no subscription.</p>
+            <button class="btn sage" onclick="openTab('hub'); setHubState('resolved');">Preview Confirmed Safe</button>
           </div>
-
-          <div class="branch-box" style="background: var(--red-pale); border-color: var(--red);">
-            <h4 style="color: var(--red); font-size:15px; margin-bottom:6px;">🚨 Path B — Unresolved or Emergency (Optional ₹99/mo* Plan)</h4>
-            <p style="font-size:14px;">No response after local alerts (or immediate SOS / gas leak): Cellular backup places automatic Tamil/Hindi phone calls to <strong>Ananya (daughter)</strong> and <strong>Flat 4B Neighbour / RWA Guard</strong> (zero neighbour app required).</p>
-            <button class="action-btn red" style="margin-top:10px;" onclick="openTab('app'); setAppScreen('urgent');">Preview Urgent Alert Screen</button>
+          <div class="info-box terra" style="border:2px solid var(--terra); margin:0;">
+            <h4 style="color:var(--terra); font-size:15px;">🚨 Path B — Unresolved or Emergency (Optional ₹99/mo*)</h4>
+            <p style="margin-bottom:10px;">No response (or 3s SOS / gas leak): Optional backup plan alerts Caregiver App &amp; places local-language calls to <strong>Ananya</strong> &amp; <strong>Flat 4B Neighbour / Guard</strong> (no neighbour app needed).</p>
+            <button class="btn terra" onclick="openTab('app'); setAppScreen('urgent');">Preview Urgent Alert</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <footer class="footer-bar">
+    <div><strong style="color:var(--pine);"><span class="dev" style="color:var(--gold-deep);">निश्</span>CHINT</strong> &nbsp;|&nbsp; Safety before care. &nbsp;|&nbsp; Team DreamProd (Arham Gandhi, Akshat Shah • IIT Gandhinagar)</div>
+    <div>Illustrative interactive concept prototype &bull; *Remote calls &amp; app alerts require optional ₹99/month plan &amp; connectivity.</div>
+  </footer>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    // =======================================================
-    // STATE & TRILINGUAL COPY (English / Tamil / Hindi)
-    // =======================================================
     let currentLang = "en";
     let currentHub = "calm";
     let currentBeacon = "calm";
+    let familyVoiceMode = true;
     let cookPauseOn = false;
     let currentApp = "setup";
     let setupStep = 1;
     let paidPlanEnabled = true;
+    let sensorFaultSim = false;
 
     const ICONS_SVG = {
-      calm: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      routine: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="7" width="16" height="10" rx="5"/><line x1="12" y1="7" x2="12" y2="17"/></svg>',
-      hazard: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1.5 3 2 3 0-3 1-5 1-7z"/></svg>',
-      emergency: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>',
-      resolved: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9.5"/></svg>'
+      routine: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="7" width="16" height="10" rx="5"/><line x1="12" y1="7" x2="12" y2="17"/></svg>',
+      hazard: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1.5 3 2 3 0-3 1-5 1-7z"/></svg>',
+      emergency: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>',
+      resolved: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
     };
 
-    const HUB_COPY = {
+    const LANG_LOCALE = { en: "en-IN", ta: "ta-IN", hi: "hi-IN", gu: "gu-IN" };
+
+    const COPY = {
       en: {
-        calm: {
-          badge: "✓ ALL SAFE", bg: "#ECFDF5", col: "#059669",
-          head: "Home Is Safe",
-          act: "Stove off • Geyser off • Door bolted",
-          voice: "Calm standby — local offline safety is active.",
-          guideTitle: "Screen 1 of 5: Calm / All Safe",
-          guideSub: "Clear reassurance at a glance. Zero surveillance, zero clutter."
-        },
+        standbySafe: "✓ No active alerts",
+        standbySub: "Offline local safety active",
+        photoTag: "Family album • Meera, Ananya & Kavya",
         routine: {
-          badge: "💊 ROUTINE", bg: "#FFFBEB", col: "#D97706",
-          head: "Morning Medicine Time",
-          act: "Medicine box unopened • Press ALL GOOD when taken",
-          voice: "Neutral voice: \"Good morning. Please check your morning medicine.\"",
-          guideTitle: "Screen 2 of 5: Routine Reminder (Local Only)",
-          guideSub: "Gentle local prompt only by default — family is never disturbed."
+          badge: "ROUTINE", col: "#A67B3E", bg: "#FDF6E9",
+          head: "Morning Medicine Check",
+          sub: "Medicine box unopened • Press ALL GOOD when taken",
+          vFam: "\"Good morning Maa, please check your morning medicine.\"",
+          vNeu: "\"Good morning. Please check your morning medicine.\""
         },
         hazard: {
-          badge: "⚠ HAZARD", bg: "#FFF7ED", col: "#EA580C",
+          badge: "⚠ HAZARD", col: "#B87318", bg: "#FDF6E9",
           head: "CHECK KITCHEN STOVE",
-          act: "Hot for 20 min • Turn off stove & press ALL GOOD",
-          voice: "Neutral voice: \"Please check the kitchen gas stove.\"",
-          guideTitle: "Screen 3 of 5: Potential Hazard (Stove Left On)",
-          guideSub: "Hub and kitchen beacon alert together, giving 5–10 min to self-resolve."
+          sub: "Hot for 20 min • Turn off stove & press ALL GOOD",
+          vFam: "\"Maa, please check the kitchen gas stove.\"",
+          vNeu: "\"Please check the kitchen gas stove.\""
         },
         emergency: {
-          badge: "🚨 EMERGENCY", bg: "#FEF2F2", col: "#DC2626",
+          badge: "🚨 EMERGENCY", col: "#B53D32", bg: "#FBF0EE",
           head: "CALLING FAMILY & NEIGHBOUR",
-          act: "Confirmed ringing Ananya & Flat 4B (Optional Plan*)",
-          voice: "Loud siren + voice: \"Help call connected to family and Flat 4B.\"",
-          guideTitle: "Screen 4 of 5: Emergency (Immediate Calls)",
-          guideSub: "Triggered by 3s SOS hold, gas leak, or unresolved hazard. Reports 'connected' only when cellular delivery is confirmed."
+          sub: "Simulated call attempt to Ananya & Flat 4B (Optional Plan*)",
+          vFam: "\"Help call started to Ananya and Flat 4B neighbour.\"",
+          vNeu: "\"Emergency alert active. Contacting trusted responders.\""
         },
         resolved: {
-          badge: "✓ CONFIRMED SAFE", bg: "#F0FDFA", col: "#0D9488",
+          badge: "✓ CONFIRMED SAFE", col: "#1F6F60", bg: "#E7F0EC",
           head: "Thank You — Confirmed Safe",
-          act: "Stove is off • Family was not disturbed",
-          voice: "Neutral voice: \"Thank you. The kitchen stove is now safe.\"",
-          guideTitle: "Screen 5 of 5: Confirmed Safe / Thank You",
-          guideSub: "Sensor verifies the hazard cleared and returns the home to calm standby."
+          sub: "Stove heat cleared • Returning to family photos",
+          vFam: "\"Thank you Maa! The kitchen stove is safe now.\"",
+          vNeu: "\"Thank you. The monitored stove condition has cleared.\""
         }
       },
       ta: {
-        calm: {
-          badge: "✓ பாதுகாப்பானது", bg: "#ECFDF5", col: "#059669",
-          head: "வீடு பாதுகாப்பாக உள்ளது",
-          act: "அடுப்பு ஆஃப் • கீசர் ஆஃப் • கதவு பூட்டு",
-          voice: "அமைதியான நிலை — கேமரா இல்லை, ஆஃப்லைன் பாதுகாப்பு செயலில்.",
-          guideTitle: "Screen 1 of 5: Calm / All Safe (Tamil)",
-          guideSub: "Local-language display and neutral Tamil voice prompt."
-        },
+        standbySafe: "✓ எச்சரிக்கை இல்லை",
+        standbySub: "ஆஃப்லைன் பாதுகாப்பு செயலில்",
+        photoTag: "குடும்ப ஆல்பம் • மீரா, அனன்யா & காவ்யா",
         routine: {
-          badge: "💊 வழக்கம்", bg: "#FFFBEB", col: "#D97706",
+          badge: "வழக்கம்", col: "#A67B3E", bg: "#FDF6E9",
           head: "காலை மருந்து நேரம்",
-          act: "மருந்து பெட்டி திறக்கவில்லை • எடுத்ததும் ALL GOOD அழுத்தவும்",
-          voice: "குரல்: \"காலை வணக்கம். உங்கள் காலை மருந்தை சரிபார்க்கவும்.\"",
-          guideTitle: "Screen 2 of 5: Routine Reminder (Tamil)",
-          guideSub: "Local Tamil prompt only — family stays undisturbed."
+          sub: "மருந்து பெட்டி திறக்கவில்லை • ALL GOOD அழுத்தவும்",
+          vFam: "\"அம்மா, காலை வணக்கம். மருந்தை சரிபார்க்கவும்.\"",
+          vNeu: "\"காலை வணக்கம். உங்கள் காலை மருந்தை சரிபார்க்கவும்.\""
         },
         hazard: {
-          badge: "⚠ எச்சரிக்கை", bg: "#FFF7ED", col: "#EA580C",
+          badge: "⚠ எச்சரிக்கை", col: "#B87318", bg: "#FDF6E9",
           head: "சமையல் அடுப்பைப் பார்க்கவும்",
-          act: "20 நிமிடம் சூடாக உள்ளது • அணைத்து ALL GOOD அழுத்தவும்",
-          voice: "குரல்: \"தயவுசெய்து சமையலறை கேஸ் அடுப்பை சரிபார்க்கவும்.\"",
-          guideTitle: "Screen 3 of 5: Stove Hazard (Tamil)",
-          guideSub: "Both rooms speak calmly in Tamil so the senior resolves it independently."
+          sub: "20 நிமிடம் சூடாக உள்ளது • அணைத்து ALL GOOD அழுத்தவும்",
+          vFam: "\"அம்மா, தயவுசெய்து சமையலறை கேஸ் அடுப்பை சரிபார்க்கவும்.\"",
+          vNeu: "\"தயவுசெய்து சமையலறை கேஸ் அடுப்பை சரிபார்க்கவும்.\""
         },
         emergency: {
-          badge: "🚨 அவசரம்", bg: "#FEF2F2", col: "#DC2626",
+          badge: "🚨 அவசரம்", col: "#B53D32", bg: "#FBF0EE",
           head: "குடும்பம் & அண்டை வீட்டிற்கு அழைப்பு",
-          act: "அனன்யா & பிளாட் 4B-க்கு அழைப்பு இணைந்தது*",
-          voice: "குரல்: \"உதவி அழைப்பு குடும்பம் மற்றும் அண்டை வீட்டிற்கு இணைக்கப்பட்டது.\"",
-          guideTitle: "Screen 4 of 5: Emergency Call (Tamil)",
-          guideSub: "Automatic Tamil voice calls to daughter and Flat 4B neighbour."
+          sub: "அனன்யா & பிளாட் 4B அழைப்பு முயற்சி (விருப்பத் திட்டம்*)",
+          vFam: "\"அனன்யா மற்றும் பிளாட் 4B-க்கு உதவி அழைப்பு தொடங்கப்பட்டது.\"",
+          vNeu: "\"அவசர எச்சரிக்கை. நம்பகமான தொடர்புகளுக்கு அழைப்பு.\""
         },
         resolved: {
-          badge: "✓ உறுதி செய்யப்பட்டது", bg: "#F0FDFA", col: "#0D9488",
-          head: "நன்றி — வீடு பாதுகாப்பானது",
-          act: "அடுப்பு அணைக்கப்பட்டது • குடும்பத்திற்கு தொந்தரவு இல்லை",
-          voice: "குரல்: \"நன்றி. சமையல் அடுப்பு இப்போது பாதுகாப்பாக உள்ளது.\"",
-          guideTitle: "Screen 5 of 5: Confirmed Safe (Tamil)",
-          guideSub: "Sensor verifies stove cooled down and confirms safe in Tamil."
+          badge: "✓ பாதுகாப்பானது", col: "#1F6F60", bg: "#E7F0EC",
+          head: "நன்றி — உறுதி செய்யப்பட்டது",
+          sub: "அடுப்பு அணைக்கப்பட்டது • குடும்பத்திற்கு தொந்தரவு இல்லை",
+          vFam: "\"நன்றி அம்மா! சமையல் அடுப்பு இப்போது பாதுகாப்பாக உள்ளது.\"",
+          vNeu: "\"நன்றி. சமையல் அடுப்பு இப்போது பாதுகாப்பாக உள்ளது.\""
         }
       },
       hi: {
-        calm: {
-          badge: "✓ सब सुरक्षित", bg: "#ECFDF5", col: "#059669",
-          head: "घर सुरक्षित है",
-          act: "गैस बंद • गीज़र बंद • दरवाज़ा बंद",
-          voice: "शांत स्थिति — कोई कैमरा नहीं, ऑफ़लाइन सुरक्षा चालू है।",
-          guideTitle: "Screen 1 of 5: Calm / All Safe (Hindi)",
-          guideSub: "Local-language display and neutral Hindi voice prompt."
-        },
+        standbySafe: "✓ कोई अलर्ट नहीं",
+        standbySub: "ऑफ़लाइन सुरक्षा चालू है",
+        photoTag: "परिवार एल्बम • मीरा, अनन्या और काव्या",
         routine: {
-          badge: "💊 नियमित", bg: "#FFFBEB", col: "#D97706",
+          badge: "नियमित", col: "#A67B3E", bg: "#FDF6E9",
           head: "सुबह की दवाई का समय",
-          act: "दवाई डिब्बा बंद है • लेने के बाद ALL GOOD दबाएँ",
-          voice: "आवाज़: \"नमस्ते। कृपया अपनी सुबह की दवाई देख लें।\"",
-          guideTitle: "Screen 2 of 5: Routine Reminder (Hindi)",
-          guideSub: "Local Hindi prompt only — family stays undisturbed."
+          sub: "दवाई डिब्बा बंद है • लेने के बाद ALL GOOD दबाएँ",
+          vFam: "\"सुप्रभात माँ, कृपया सुबह की दवाई ले लीजिए।\"",
+          vNeu: "\"नमस्ते। कृपया अपनी सुबह की दवाई देख लें।\""
         },
         hazard: {
-          badge: "⚠ सावधान", bg: "#FFF7ED", col: "#EA580C",
+          badge: "⚠ सावधान", col: "#B87318", bg: "#FDF6E9",
           head: "रसोई का गैस स्टोव जाँचें",
-          act: "20 मिनट से चालू • बंद करके ALL GOOD दबाएँ",
-          voice: "आवाज़: \"कृपया रसोई का गैस स्टोव जाँच लें।\"",
-          guideTitle: "Screen 3 of 5: Stove Hazard (Hindi)",
-          guideSub: "Both rooms speak calmly in Hindi so the senior resolves it independently."
+          sub: "20 मिनट से चालू • बंद करके ALL GOOD दबाएँ",
+          vFam: "\"माँ, कृपया रसोई का गैस स्टोव जाँच लीजिए।\"",
+          vNeu: "\"कृपया रसोई का गैस स्टोव जाँच लें।\""
         },
         emergency: {
-          badge: "🚨 आपातकाल", bg: "#FEF2F2", col: "#DC2626",
+          badge: "🚨 आपातकाल", col: "#B53D32", bg: "#FBF0EE",
           head: "परिवार व पड़ोसी को कॉल जारी",
-          act: "अनन्या और फ्लैट 4B से कॉल जुड़ा*",
-          voice: "आवाज़: \"मदद के लिए परिवार और पड़ोसी को कॉल जुड़ गया है।\"",
-          guideTitle: "Screen 4 of 5: Emergency Call (Hindi)",
-          guideSub: "Automatic Hindi voice calls to daughter and Flat 4B neighbour."
+          sub: "अनन्या और फ्लैट 4B से संपर्क प्रयास (वैकल्पिक प्लान*)",
+          vFam: "\"अनन्या और फ्लैट 4B पड़ोसी को मदद के लिए कॉल शुरू।\"",
+          vNeu: "\"आपातकाल अलर्ट। विश्वसनीय संपर्कों को कॉल जारी।\""
         },
         resolved: {
-          badge: "✓ सुरक्षित पुष्टि", bg: "#F0FDFA", col: "#0D9488",
+          badge: "✓ सुरक्षित पुष्टि", col: "#1F6F60", bg: "#E7F0EC",
           head: "धन्यवाद — घर सुरक्षित है",
-          act: "गैस बंद है • परिवार को परेशान नहीं किया गया",
-          voice: "आवाज़: \"धन्यवाद। रसोई का स्टोव अब सुरक्षित है।\"",
-          guideTitle: "Screen 5 of 5: Confirmed Safe (Hindi)",
-          guideSub: "Sensor verifies stove cooled down and confirms safe in Hindi."
+          sub: "गैस बंद है • परिवार को परेशान नहीं किया गया",
+          vFam: "\"धन्यवाद माँ! रसोई का स्टोव अब सुरक्षित है।\"",
+          vNeu: "\"धन्यवाद। रसोई का स्टोव अब सुरक्षित है।\""
+        }
+      },
+      gu: {
+        standbySafe: "✓ કોઈ એલર્ટ નથી",
+        standbySub: "ઓફલાઇન સુરક્ષા ચાલુ છે",
+        photoTag: "પરિવાર આલ્બમ • મીરા, અનન્યા અને કાવ્યા",
+        routine: {
+          badge: "નિયમિત", col: "#A67B3E", bg: "#FDF6E9",
+          head: "સવારની દવાનો સમય",
+          sub: "દવાનો ડબ્બો બંધ છે • લીધા પછી ALL GOOD દબાવો",
+          vFam: "\"સુપ્રભાત બા, કૃપા કરીને સવારની દવા લઈ લેજો.\"",
+          vNeu: "\"નમસ્તે. કૃપા કરીને તમારી સવારની દવા તપાસો.\""
+        },
+        hazard: {
+          badge: "⚠ સાવધાન", col: "#B87318", bg: "#FDF6E9",
+          head: "રસોડાનો ગેસ સ્ટવ તપાસો",
+          sub: "20 મિનિટથી ચાલુ • બંધ કરીને ALL GOOD દબાવો",
+          vFam: "\"બા, કૃપા કરીને રસોડાનો ગેસ સ્ટવ તપાસી લેજો.\"",
+          vNeu: "\"કૃપા કરીને રસોડાનો ગેસ સ્ટવ તપાસો.\""
+        },
+        emergency: {
+          badge: "🚨 કટોકટી", col: "#B53D32", bg: "#FBF0EE",
+          head: "પરિવાર અને પડોશીને કોલ ચાલુ",
+          sub: "અનન્યા અને ફ્લેટ 4B નો સંપર્ક પ્રયાસ (વૈકલ્પિક પ્લાન*)",
+          vFam: "\"અનન્યા અને ફ્લેટ 4B પડોશીને મદદ માટે કોલ શરૂ થયો છે.\"",
+          vNeu: "\"કટોકટી એલર્ટ. વિશ્વસનીય સંપર્કોને કોલ ચાલુ છે.\""
+        },
+        resolved: {
+          badge: "✓ સુરક્ષિત પુષ્ટિ", col: "#1F6F60", bg: "#E7F0EC",
+          head: "આભાર — ઘર સુરક્ષિત છે",
+          sub: "ગેસ બંધ છે • પરિવારને ખલેલ પહોંચાડી નથી",
+          vFam: "\"આભાર બા! રસોડાનો સ્ટવ હવે સુરક્ષિત છે.\"",
+          vNeu: "\"આભાર. રસોડાનો સ્ટવ હવે સુરક્ષિત છે.\""
         }
       }
+    };
+
+    const GUIDE_META = {
+      calm: ["Screen 1 of 5: Family Photos / Safe", "Displays cherished family photos in standby — no clinical hardware look."],
+      routine: ["Screen 2 of 5: Routine Check (Local Only)", "Gentle local reminder only by default — distant family stays undisturbed."],
+      hazard: ["Screen 3 of 5: Potential Hazard (Stove On)", "Photo frame and kitchen beacon alert together with a 5–10 min resolution window."],
+      emergency: ["Screen 4 of 5: Possible Emergency", "Immediate local siren + optional backup calls; never guarantees response time."],
+      resolved: ["Screen 5 of 5: Confirmed Safe", "Sensor verifies the monitored condition cleared before returning to family photos."]
     };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
     function openTab(name) {
@@ -782,9 +842,23 @@
 
     function setLang(lang) {
       currentLang = lang;
-      ["en", "ta", "hi"].forEach(l => document.getElementById("lang-" + l).classList.toggle("active", l === lang));
+      ["en", "ta", "hi", "gu"].forEach(l => document.getElementById("lang-" + l).classList.toggle("active", l === lang));
       renderHub();
-      showToast("Senior Hub language switched to " + (lang === "en" ? "English" : lang === "ta" ? "Tamil (தமிழ்)" : "Hindi (हिन्दी)"));
+      renderApp();
+      const names = { en: "English", ta: "Tamil (தமிழ்)", hi: "Hindi (हिन्दी)", gu: "Gujarati (ગુજરાતી)" };
+      showToast("Language switched to " + names[lang]);
+    }
+
+    function toggleVoiceMode() {
+      familyVoiceMode = !familyVoiceMode;
+      document.getElementById("btn-voice-toggle").textContent = familyVoiceMode
+        ? "Switch to Neutral System Voice"
+        : "Switch to Familiar Family Voice";
+      document.getElementById("voice-mode-desc").innerHTML = familyVoiceMode
+        ? "<strong>Familiar Family Voice</strong> (recorded by Ananya) is active. Calm neutral system voice is available as a fallback."
+        : "<strong>Calm Neutral System Voice</strong> is active (reduces parent-child nagging friction per ISISEMD). Familiar voice is one tap away.";
+      renderHub();
+      showToast(familyVoiceMode ? "Using familiar recorded family voice" : "Using calm neutral system voice");
     }
 
     function setHubState(st) {
@@ -793,7 +867,6 @@
         document.getElementById("hs-" + k).classList.toggle("active", k === st);
       });
       renderHub();
-      // Sync Kitchen Beacon automatically
       if (st === "calm" || st === "resolved") setBeaconState("calm", true);
       else if (st === "routine") setBeaconState("amber", true);
       else if (st === "hazard") setBeaconState("hazard", true);
@@ -801,92 +874,118 @@
     }
 
     function renderHub() {
-      const d = HUB_COPY[currentLang][currentHub];
-      const scr = document.getElementById("eink-screen");
-      scr.style.background = d.bg;
-      const badge = document.getElementById("hub-badge");
-      badge.textContent = d.badge;
-      badge.style.background = d.col;
-      const icon = document.getElementById("hub-icon");
-      icon.style.background = d.col;
-      icon.innerHTML = ICONS_SVG[currentHub];
-      document.getElementById("hub-headline").textContent = d.head;
-      document.getElementById("hub-action").textContent = d.act;
-      document.getElementById("hub-voice-txt").textContent = d.voice;
-      document.getElementById("hub-guide-title").textContent = d.guideTitle;
-      document.getElementById("hub-guide-sub").textContent = d.guideSub;
+      const c = COPY[currentLang];
+      const vPhoto = document.getElementById("view-photo");
+      const vAlert = document.getElementById("view-alert");
+      document.getElementById("hub-guide-title").textContent = GUIDE_META[currentHub][0];
+      document.getElementById("hub-guide-sub").textContent = GUIDE_META[currentHub][1];
+
+      if (currentHub === "calm") {
+        vPhoto.style.display = "flex";
+        vAlert.style.display = "none";
+        document.getElementById("standby-safe-txt").textContent = c.standbySafe;
+        document.getElementById("standby-sub").textContent = c.standbySub;
+        document.getElementById("photo-tag").textContent = c.photoTag;
+      } else {
+        vPhoto.style.display = "none";
+        vAlert.style.display = "flex";
+        const d = c[currentHub];
+        vAlert.style.background = d.bg;
+        const badge = document.getElementById("hub-badge");
+        badge.textContent = d.badge;
+        badge.style.background = d.col;
+        const icon = document.getElementById("hub-icon");
+        icon.style.background = d.col;
+        icon.innerHTML = ICONS_SVG[currentHub];
+        document.getElementById("hub-head").textContent = d.head;
+        document.getElementById("hub-sub").textContent = d.sub;
+        const prefix = familyVoiceMode ? "🔊 Family voice (Ananya): " : "🔊 Neutral voice: ";
+        document.getElementById("hub-voice-txt").textContent = prefix + (familyVoiceMode ? d.vFam : d.vNeu);
+      }
+    }
+
+    function speakCurrent() {
+      const txt = document.getElementById("hub-voice-txt").textContent.replace(/^🔊[^:]+:\s*/, "");
+      showToast("Voice prompt: " + txt);
+      if (typeof window !== "undefined" && window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt.replace(/"/g, ""));
+          u.lang = LANG_LOCALE[currentLang] || "en-IN";
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
     }
 
     function pressAllGood() {
       if (currentHub === "hazard" || currentHub === "routine") {
         setHubState("resolved");
-        showToast("Senior pressed ALL GOOD → Sensor verified safe. Family stayed undisturbed.");
+        showToast("ALL GOOD pressed → Sensor verified hazard cleared. Family stays undisturbed.");
       } else if (currentHub === "emergency") {
         setHubState("resolved");
-        showToast("Emergency cleared locally → Confirmation sent to family & neighbour.");
+        showToast("Emergency acknowledged → Confirmation sent to family & neighbour.");
       } else {
         setHubState("calm");
-        showToast("ALL GOOD pressed → Home confirmed safe.");
+        showToast("Home confirmed safe — displaying family photo album.");
       }
     }
 
     function pressRepeat() {
-      const txt = document.getElementById("hub-voice-txt").textContent;
-      showToast("Replaying neutral voice clearly: " + txt);
+      if (currentHub === "calm") showToast("Standby voice: All monitored home sensors are safe.");
+      else speakCurrent();
     }
 
     function pressSOS() {
       setHubState("emergency");
-      if (!paidPlanEnabled) {
-        showToast("SOS held 3s → Local siren active in both rooms (enable Optional ₹99/mo* plan in Settings for cellular calls).");
-      } else {
-        showToast("SOS held 3s → Immediate siren + automatic calls to Ananya & Flat 4B neighbour.");
-      }
+      showToast(paidPlanEnabled
+        ? "SOS held 3s → Immediate local siren + optional backup calls to Ananya & Flat 4B."
+        : "SOS held 3s → Local siren active (enable Optional ₹99/mo* plan in Settings for remote calls).");
     }
 
     // =======================================================
-    // SECTION B: KITCHEN BEACON
+    // B. KITCHEN BEACON
     // =======================================================
     function setBeaconState(st, silent) {
       currentBeacon = st;
       ["calm", "amber", "hazard", "red"].forEach(k => {
         document.getElementById("bs-" + k).classList.toggle("active", k === st);
       });
-      const halo = document.getElementById("beacon-halo");
-      halo.className = "beacon-halo halo-" + st;
+      const ring = document.getElementById("beacon-ring");
+      ring.className = "beacon-ring b-" + st;
       const w = document.getElementById("beacon-word");
       const s = document.getElementById("beacon-sub");
       if (st === "calm") { w.textContent = "✓ CALM"; s.textContent = "Warm kitchen night-light"; }
-      else if (st === "amber") { w.textContent = cookPauseOn ? "⏸ 2-HR PAUSE" : "💊 ROUTINE"; s.textContent = cookPauseOn ? "Stove alerts paused (Gas leak ON)" : "Gentle local reminder glow"; }
-      else if (st === "hazard") { w.textContent = "⚠ CHECK STOVE"; s.textContent = "Pulsing orange + neutral voice"; }
-      else if (st === "red") { w.textContent = "🚨 EMERGENCY"; s.textContent = "Flashing siren + help calls*"; }
-      if (!silent) showToast("Kitchen Beacon state: " + w.textContent);
+      else if (st === "amber") { w.textContent = cookPauseOn ? "⏸ 2-HR PAUSE" : "● ROUTINE"; s.textContent = cookPauseOn ? "Stove alerts paused (Gas leak ON)" : "Gentle local reminder glow"; }
+      else if (st === "hazard") { w.textContent = "⚠ CHECK STOVE"; s.textContent = "Pulsing ochre + familiar voice"; }
+      else if (st === "red") { w.textContent = "🚨 EMERGENCY"; s.textContent = "Flashing siren + optional calls*"; }
+      if (!silent) showToast("Kitchen Beacon: " + w.textContent);
     }
 
     function doubleTapPause() {
       cookPauseOn = !cookPauseOn;
       const ps = document.getElementById("pause-status");
       const pd = document.getElementById("pause-detail");
-      const pb = document.getElementById("btn-pause-toggle");
+      const pb = document.getElementById("btn-pause");
       if (cookPauseOn) {
         ps.textContent = "Cook Pause: ON (2:00 hrs remaining)";
-        ps.style.color = "#D97706";
-        pd.textContent = "Unattended stove prompts paused for cooking/maid visits. Gas-leak emergency alerts stay 100% ON.";
+        ps.style.color = "#B87318";
+        pd.textContent = "Prolonged stove reminders muted for cooking/maid visits. Gas-leak emergency alerts remain ON.";
         pb.textContent = "End Cook Pause";
         setBeaconState("amber", true);
-        showToast("2-Hr Cook Pause active — stove reminders muted, gas-leak alerts still ON.");
+        showToast("2-Hr Cook Pause active — stove prompts muted, gas-leak alerts stay ON.");
       } else {
         ps.textContent = "Cook Pause: OFF";
-        ps.style.color = "#0F2942";
-        pd.textContent = "Double-tap beacon when cooking long meals or when house help visits.";
+        ps.style.color = "#12352D";
+        pd.textContent = "Double-tap front dome during long meals or house-help visits.";
         pb.textContent = "Double-Tap: 2-Hr Pause";
         setBeaconState("calm", true);
-        showToast("Cook Pause ended — full stove & gas monitoring active.");
+        showToast("Cook Pause ended — full stove & gas monitoring restored.");
       }
     }
 
     // =======================================================
-    // SECTION C: CAREGIVER APP (5 SCREENS)
+    // C. CAREGIVER APP
     // =======================================================
     function setAppScreen(scr) {
       currentApp = scr;
@@ -900,17 +999,20 @@
       renderApp();
     }
 
-    function setSetupStep(n) {
-      setupStep = n;
-      renderApp();
-    }
+    function setSetupStep(n) { setupStep = n; renderApp(); }
 
     function togglePlan() {
       paidPlanEnabled = !paidPlanEnabled;
       renderApp();
-      showToast(paidPlanEnabled
-        ? "Optional ₹99/month* Backup Call Plan enabled."
-        : "Free Local Safety Only mode selected — zero monthly subscription.");
+      showToast(paidPlanEnabled ? "Optional ₹99/month* Remote Backup Plan ON." : "Free Local Safety Only mode selected.");
+    }
+
+    function toggleSensorFault() {
+      sensorFaultSim = !sensorFaultSim;
+      renderApp();
+      showToast(sensorFaultSim
+        ? "Simulated sensor offline: App flags Unknown Sensor Status instead of false 'All Safe'."
+        : "All 4 modules back online and verified.");
     }
 
     function renderApp() {
@@ -922,173 +1024,175 @@
       const infoT = document.getElementById("app-info-title");
       const infoS = document.getElementById("app-info-sub");
 
-      pill.textContent = paidPlanEnabled ? "Backup Plan ON*" : "Free Local Only";
+      pill.textContent = paidPlanEnabled ? "Optional Plan ON*" : "Free Local Only";
 
       if (currentApp === "setup") {
-        hdr.style.background = "#0F2942";
+        hdr.style.background = "#12352D";
         title.textContent = "Target 3-Min Setup";
         sub.textContent = "Step " + setupStep + " of 4 • Caregiver phone only";
-        infoT.textContent = "Caregiver Screen 1 of 5: Target 3-Minute Setup";
-        infoS.textContent = "QR pair → Language → Add Neighbour/Guard → Test Alert. Senior never installs an app.";
+        infoT.textContent = "Screen 1 of 5: Target 3-Minute Setup";
+        infoS.textContent = "QR pair → Language & voice recording → Trusted contacts → Quick button test.";
 
-        const stepContent = {
-          1: `<div class="app-card" style="border-color:var(--teal); background:var(--teal-pale);">
-                <h4>Step 1: Scan Hub QR Code</h4>
-                <p>✓ Tabletop Hub &amp; Kitchen Beacon linked.<br>✓ 4 retrofit modules paired automatically (Stove, Auto-Off Plug, Main Door, Bathroom).</p>
+        const stepBodies = {
+          1: `<div class="info-box mist">
+                <h4>1. Scan Hub QR &amp; Upload Family Photos</h4>
+                <p>✓ Photo Frame Hub &amp; Kitchen Beacon linked.<br>✓ 4 retrofit modules paired (Stove, Auto-Off Plug, Door, Bath).<br>✓ 12 family photos synced to the frame.</p>
               </div>
-              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(2)">Next: Choose Language &rarr;</button>`,
-          2: `<div class="app-card">
-                <h4>Step 2: Choose Hub Voice &amp; Language</h4>
-                <p style="margin-bottom:8px;">Defaults to polite neutral system voice (reduces nagging friction).</p>
-                <div style="display:flex; gap:6px;">
-                  <button class="state-btn ${currentLang==='en'?'active':''}" onclick="setLang('en'); renderApp();">English</button>
-                  <button class="state-btn ${currentLang==='ta'?'active':''}" onclick="setLang('ta'); renderApp();">தமிழ்</button>
-                  <button class="state-btn ${currentLang==='hi'?'active':''}" onclick="setLang('hi'); renderApp();">हिन्दी</button>
+              <button class="btn sage" style="width:100%;" onclick="setSetupStep(2)">Next: Language &amp; Voice &rarr;</button>`,
+          2: `<div class="info-box">
+                <h4>2. Choose Language &amp; Record Voice</h4>
+                <p style="margin-bottom:8px;">Record warm family prompts or use calm neutral voice fallback.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                  <button class="state-btn ${currentLang==='en'?'active':''}" onclick="setLang('en')">English</button>
+                  <button class="state-btn ${currentLang==='ta'?'active':''}" onclick="setLang('ta')">தமிழ்</button>
+                  <button class="state-btn ${currentLang==='hi'?'active':''}" onclick="setLang('hi')">हिन्दी</button>
+                  <button class="state-btn ${currentLang==='gu'?'active':''}" onclick="setLang('gu')">ગુજરાતી</button>
                 </div>
+                <button class="btn outline" style="width:100%; font-size:12.5px;" onclick="toggleVoiceMode()">${familyVoiceMode ? 'Active: Familiar Family Voice (Tap to switch)' : 'Active: Neutral Voice (Tap to switch)'}</button>
               </div>
-              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(3)">Next: Add Trusted Contacts &rarr;</button>`,
-          3: `<div class="app-card">
-                <h4>Step 3: Add Trusted Call Contacts (Optional Plan*)</h4>
-                <p><strong>1st Call:</strong> Ananya (Daughter — Bengaluru)<br><strong>2nd Call:</strong> Mrs. Lakshmi (Flat 4B Neighbour)<br><strong>Backup:</strong> RWA Main Gate Guard Desk<br><span style="font-size:12px; color:var(--teal-dark);">Zero app required for neighbour or guard — they get a normal phone call.</span></p>
+              <button class="btn sage" style="width:100%;" onclick="setSetupStep(3)">Next: Trusted Contacts &rarr;</button>`,
+          3: `<div class="info-box">
+                <h4>3. Trusted Call Tree (Optional Plan*)</h4>
+                <p><strong>1st:</strong> Ananya (Daughter — Bengaluru)<br><strong>2nd:</strong> Mrs. Lakshmi (Flat 4B Neighbour)<br><strong>Backup:</strong> RWA Main Gate Guard Desk<br><span style="font-size:12px; color:var(--sage-dark);">Zero app required for neighbour or guard — they receive a standard phone call.</span></p>
               </div>
-              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(4)">Next: Test Alert &rarr;</button>`,
-          4: `<div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
-                <h4>Step 4: Quick Audio &amp; Button Test</h4>
-                <p>✓ Hub spoke test prompt clearly.<br>✓ Kitchen beacon halo blinked.<br>✓ Parent tapped ALL GOOD button.<br><strong>Ready! Zero cameras enabled.</strong></p>
+              <button class="btn sage" style="width:100%;" onclick="setSetupStep(4)">Next: Quick Test Alert &rarr;</button>`,
+          4: `<div class="info-box mist">
+                <h4>4. Test Audio &amp; Physical Buttons</h4>
+                <p>✓ Frame spoke test prompt clearly.<br>✓ Kitchen beacon halo blinked.<br>✓ Meera tapped ALL GOOD button.<br><strong>Ready! Zero cameras enabled.</strong></p>
               </div>
-              <button class="action-btn teal" style="width:100%;" onclick="setAppScreen('calm'); showToast('Setup complete! App switched to Calm Home.');">Finish Setup &rarr; Calm Home</button>`
+              <button class="btn sage" style="width:100%;" onclick="setAppScreen('calm'); showToast('Setup complete! Switched to Calm Home.');">Finish Setup &rarr; Calm Home</button>`
         };
 
         body.innerHTML = `
           <div class="stepper">
-            <button class="step-chip ${setupStep===1?'active':setupStep>1?'done':''}" onclick="setSetupStep(1)">1. QR Pair</button>
+            <button class="step-chip ${setupStep===1?'active':setupStep>1?'done':''}" onclick="setSetupStep(1)">1. Pair</button>
             <button class="step-chip ${setupStep===2?'active':setupStep>2?'done':''}" onclick="setSetupStep(2)">2. Voice</button>
-            <button class="step-chip ${setupStep===3?'active':setupStep>3?'done':''}" onclick="setSetupStep(3)">3. Contacts</button>
+            <button class="step-chip ${setupStep===3?'active':setupStep>3?'done':''}" onclick="setSetupStep(3)">3. Calls</button>
             <button class="step-chip ${setupStep===4?'active':''}" onclick="setSetupStep(4)">4. Test</button>
           </div>
-          ${stepContent[setupStep]}
+          ${stepBodies[setupStep]}
         `;
       } else if (currentApp === "calm") {
-        hdr.style.background = "#0D9488";
-        title.textContent = "Calm Home";
+        hdr.style.background = sensorFaultSim ? "#B87318" : "#1F6F60";
+        title.textContent = sensorFaultSim ? "Sensor Check Needed" : "Calm Home";
         sub.textContent = "Meera's Home • Chennai";
-        infoT.textContent = "Caregiver Screen 2 of 5: Calm Home";
-        infoS.textContent = "Quiet by default — confirms system readiness without spying on daily routines.";
+        infoT.textContent = "Screen 2 of 5: Calm Home";
+        infoS.textContent = "Quiet by default — confirms readiness without tracking daily routines.";
 
-        body.innerHTML = `
-          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
-            <h4 style="color:var(--green); font-size:15px;">✓ ALL SAFE</h4>
-            <p>No active hazards. Parent is undisturbed.</p>
+        body.innerHTML = sensorFaultSim ? `
+          <div class="info-box ochre">
+            <h4 style="color:var(--ochre);">⚠ UNKNOWN SENSOR STATUS</h4>
+            <p>Gas Stove Sensor has not reported for 20 min (unplugged or power fault). Home is NOT shown as 'All Safe' until reconnected.</p>
           </div>
-          <div class="app-card">
+          <button class="btn sage" style="width:100%;" onclick="toggleSensorFault()">Restore Sensor Connection</button>
+        ` : `
+          <div class="info-box mist">
+            <h4 style="color:var(--sage-dark); font-size:15px;">✓ NO ACTIVE ALERTS</h4>
+            <p>Parent is undisturbed. Family photo album displaying on frame.</p>
+          </div>
+          <div class="info-box">
             <h4>Home Readiness</h4>
-            <p>✓ 4 of 4 modules online<br>✓ Hub backup battery: 100% (up to 24-hr target)<br>✓ Zero cameras &bull; Zero audio recording</p>
+            <p>✓ 4 of 4 retrofit modules online<br>✓ Hub backup battery: 100% (up to 24-hr target)<br>✓ Zero cameras &bull; Zero activity timeline</p>
           </div>
-          <div class="app-card">
-            <h4>Quick Actions</h4>
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
-              <button class="action-btn amber" onclick="doubleTapPause(); renderApp();">${cookPauseOn ? 'End 2-Hr Cook Pause' : 'Start 2-Hr Cook Pause (Maid Visit)'}</button>
-              <button class="action-btn red" onclick="setAppScreen('urgent')">Simulate Unresolved Stove Alert &rarr;</button>
-            </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn gold" onclick="doubleTapPause(); renderApp();">${cookPauseOn ? 'End 2-Hr Cook Pause' : 'Start 2-Hr Cook Pause (Maid Visit)'}</button>
+            <button class="btn terra" onclick="setAppScreen('urgent')">Preview Unresolved Stove Alert &rarr;</button>
           </div>
         `;
       } else if (currentApp === "urgent") {
-        hdr.style.background = "#DC2626";
-        title.textContent = "🚨 Urgent Alert";
+        hdr.style.background = "#B53D32";
+        title.textContent = "Assistance Needed*";
         sub.textContent = "Unresolved Stove Hazard • Now";
-        infoT.textContent = "Caregiver Screen 3 of 5: Urgent Alert";
-        infoS.textContent = "Uses a crisp 3-part layout: What happened / What NISHCHINT did / What you can do.";
+        infoT.textContent = "Screen 3 of 5: Urgent Alert (3-Part Structure)";
+        infoS.textContent = "Clear What Happened / What निश्CHINT Did / What You Can Do layout.";
 
         body.innerHTML = `
-          <div class="app-card" style="border-color:var(--red); background:var(--red-pale);">
-            <h4 style="color:var(--red);">1. WHAT HAPPENED</h4>
+          <div class="info-box terra">
+            <h4 style="color:var(--terra);">1. WHAT HAPPENED</h4>
             <p>Kitchen gas stove stayed hot past 20 min with no button response after local reminders.</p>
           </div>
-          <div class="app-card" style="border-color:var(--orange); background:var(--orange-pale);">
-            <h4 style="color:var(--orange);">2. WHAT NISHCHINT DID</h4>
+          <div class="info-box ochre">
+            <h4 style="color:var(--ochre);">2. WHAT निश्CHINT DID</h4>
             <p>${paidPlanEnabled
-              ? "✓ Alerted both rooms locally.<br>✓ Placed automatic Tamil phone calls to Ananya &amp; Flat 4B neighbour (connected)."
-              : "✓ Alerted both rooms locally.<br>⚠ Remote backup calls paused (Free Local Only mode active in Settings)."}</p>
+              ? "✓ Played familiar voice in both rooms.<br>✓ Started simulated Tamil calls to Ananya &amp; Flat 4B neighbour (no guaranteed response time)."
+              : "✓ Played familiar voice in both rooms.<br>⚠ Remote calls off (Free Local Only mode active in Settings)."}</p>
           </div>
-          <div class="app-card">
+          <div class="info-box">
             <h4>3. WHAT YOU CAN DO</h4>
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
-              <button class="action-btn red" onclick="showToast('Calling Meera (Parent) on mobile...')">📞 Call Parent Now</button>
-              <button class="action-btn" onclick="showToast('Calling Mrs. Lakshmi (Flat 4B Neighbour)...')">📞 Call Flat 4B Neighbour</button>
-              <button class="action-btn teal" onclick="setAppScreen('resolved')">✓ Mark Hazard Resolved &rarr;</button>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+              <button class="btn terra" onclick="showToast('Calling Meera (Parent)...')">📞 Call Meera</button>
+              <button class="btn outline" onclick="showToast('Calling Mrs. Lakshmi (Flat 4B Neighbour)...')">📞 Call Flat 4B / Guard</button>
+              <button class="btn sage" onclick="setAppScreen('resolved')">✓ Mark Condition Resolved &rarr;</button>
             </div>
           </div>
         `;
       } else if (currentApp === "resolved") {
-        hdr.style.background = "#059669";
+        hdr.style.background = "#1F6F60";
         title.textContent = "✓ Resolved Summary";
-        sub.textContent = "Home returned to Calm";
-        infoT.textContent = "Caregiver Screen 4 of 5: Resolved Summary";
-        infoS.textContent = "Clear closure for both distant family and the local neighbour so nobody stays worried.";
+        sub.textContent = "Monitored condition cleared • 8:28 AM";
+        infoT.textContent = "Screen 4 of 5: Resolved Summary";
+        infoS.textContent = "Confirms sensor clearance before returning to Calm Home.";
 
         body.innerHTML = `
-          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
-            <h4 style="color:var(--green); font-size:15px;">✓ STOVE SAFELY TURNED OFF</h4>
-            <p>Verified at 8:28 AM — gas stove cooled down and ALL GOOD button pressed.</p>
+          <div class="info-box mist">
+            <h4 style="color:var(--sage-dark); font-size:15px;">✓ STOVE SAFELY TURNED OFF</h4>
+            <p>Verified at 8:28 AM — gas stove cooled down and ALL GOOD button pressed. Frame returned to family photos.</p>
           </div>
-          <div class="app-card">
+          <div class="info-box">
             <h4>Incident Timeline</h4>
-            <p>8:20 AM — Local voice alert in both rooms<br>8:25 AM — Automatic call to Ananya &amp; Flat 4B<br>8:27 AM — Flat 4B neighbour checked in<br>8:28 AM — Stove confirmed off; home back to Calm</p>
+            <p>8:20 AM — Local voice alert in both rooms<br>8:25 AM — Contact attempt to Ananya &amp; Flat 4B<br>8:27 AM — Flat 4B neighbour checked in<br>8:28 AM — Stove cooling verified; home Calm</p>
           </div>
-          <button class="action-btn teal" style="width:100%;" onclick="setAppScreen('calm')">Return to Calm Home</button>
+          <button class="btn sage" style="width:100%;" onclick="setAppScreen('calm')">Return to Calm Home</button>
         `;
       } else if (currentApp === "settings") {
-        hdr.style.background = "#0F2942";
+        hdr.style.background = "#12352D";
         title.textContent = "Settings & Health";
-        sub.textContent = "Plan, modules & privacy";
-        infoT.textContent = "Caregiver Screen 5 of 5: Plan, Sensor Health & Privacy";
-        infoS.textContent = "Makes the Free Local vs. Optional ₹99/month* boundary completely transparent.";
+        sub.textContent = "Plan, module health & privacy";
+        infoT.textContent = "Screen 5 of 5: Plan, Sensor Health & Privacy";
+        infoS.textContent = "Transparent Free Local vs. Optional ₹99/month* boundary + sensor fault transparency.";
 
         body.innerHTML = `
-          <div class="toggle-row" style="border-color:var(--teal); background:var(--teal-pale);">
+          <div class="info-box mist" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div>
-              <strong style="font-size:13.5px; color:var(--navy);">Safety Plan Mode</strong>
-              <div style="font-size:12px; color:var(--slate);">${paidPlanEnabled ? "Optional ₹99/mo* Plan (Backup Calls + App Alerts ON)" : "Free Local Safety Only (No subscription — offline alerts ON)"}</div>
+              <h4>Safety Plan Mode</h4>
+              <p style="font-size:12.5px;">${paidPlanEnabled ? "Optional ₹99/mo* (Backup Calls + App ON)" : "Free Local Only (No subscription — offline alerts ON)"}</p>
             </div>
-            <button class="action-btn teal" style="padding:7px 10px; font-size:12px;" onclick="togglePlan()">Switch</button>
+            <button class="btn sage" style="padding:7px 10px; font-size:12px;" onclick="togglePlan()">Switch</button>
           </div>
 
-          <div class="app-card">
-            <h4>Module Health &amp; Battery</h4>
-            <p>✓ Gas Stove Sensor — Ready (Plugged in)<br>✓ Auto-Off Smart Plug — Ready (Plugged in)<br>✓ Main Door Sensor — Healthy (Battery OK)<br>✓ Bathroom Sensor — Healthy (Battery OK)<br>✓ Hub Backup Battery — 100% (24-hr target)</p>
+          <div class="info-box">
+            <h4>Module Health &amp; Backup</h4>
+            <p style="font-size:12.5px;">${sensorFaultSim ? "⚠ Gas Stove Sensor — Offline / Unknown" : "✓ Gas Stove Sensor — Ready (Plugged in)"}<br>✓ Auto-Off Plug — Ready (Rated load)<br>✓ Main Door &amp; Bath Sensors — Battery OK<br>✓ Hub Battery — 100% (up to 24-hr target)</p>
+            <button class="btn outline" style="width:100%; margin-top:8px; font-size:12px;" onclick="toggleSensorFault()">${sensorFaultSim ? "Restore Stove Sensor" : "Test Unknown Sensor Fault Alert"}</button>
           </div>
 
-          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
-            <h4 style="color:var(--green);">Privacy Lock (Permanent)</h4>
-            <p>Zero cameras &bull; Zero continuous audio &bull; Only safety alerts leave the home.</p>
+          <div class="info-box mist">
+            <h4 style="color:var(--sage-dark);">Privacy Lock (Permanent)</h4>
+            <p style="font-size:12.5px;">Zero cameras &bull; Zero continuous audio &bull; Only safety alerts leave the home.</p>
           </div>
         `;
       }
     }
 
-    // =======================================================
-    // GUIDED STOVE DEMO TOUR
-    // =======================================================
     function runGuidedTour() {
       openTab("hub");
       setHubState("calm");
-      showToast("Demo 1/4: Home starts Calm (zero cameras, local safety active).");
+      showToast("Demo 1/4: In standby, निश्CHINT displays family photos with zero surveillance.");
       setTimeout(() => {
         setHubState("hazard");
-        showToast("Demo 2/4: Stove stays hot 20 min → Calm voice alerts both rooms.");
+        showToast("Demo 2/4: Stove stays hot 20 min → Familiar voice alerts both rooms.");
       }, 2200);
       setTimeout(() => {
         setHubState("resolved");
-        showToast("Demo 3/4: Senior turns off stove & taps ALL GOOD → Family undisturbed!");
+        showToast("Demo 3/4: Meera turns off stove & taps ALL GOOD → Family stays undisturbed!");
       }, 4600);
       setTimeout(() => {
         openTab("app");
         setAppScreen("urgent");
-        showToast("Demo 4/4: If unresolved, Optional ₹99/mo* plan calls Family & Flat 4B Neighbour.");
+        showToast("Demo 4/4: If unresolved, optional ₹99/mo* plan alerts App & calls Flat 4B neighbour.");
       }, 7000);
     }
 
-    // Initialize default views cleanly
     renderHub();
     renderApp();
   </script>
