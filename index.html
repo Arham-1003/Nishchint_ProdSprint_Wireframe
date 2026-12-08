@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NISHCHINT — Interactive Wireframes | Team DreamProd</title>
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-soft: #173753;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-pale: #F0FDFA;
+      --wood: #B88A5A;
+      --wood-dark: #8C6239;
+      --wood-light: #E9DFD3;
+      --sand: #F8F9FA;
+      --card: #FFFFFF;
+      --border: #D8E0E8;
+      --slate: #1E293B;
+      --muted: #475569;
+      --green: #059669;
+      --green-pale: #ECFDF5;
+      --amber: #D97706;
+      --amber-pale: #FFFBEB;
+      --orange: #EA580C;
+      --orange-pale: #FFF7ED;
+      --red: #DC2626;
+      --red-pale: #FEF2F2;
+      --blue: #1D4ED8;
+      --blue-pale: #EFF6FF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--sand);
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--teal);
+      padding: 16px 24px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--teal); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    }
+    .brand h1 { font-size: 20px; letter-spacing: 0.5px; line-height: 1.1; }
+    .brand p { font-size: 13px; color: #99F6E4; margin-top: 2px; }
+
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lang-group {
+      display: inline-flex; background: var(--navy-soft);
+      border: 1px solid #2D5270; border-radius: 8px; padding: 3px;
+    }
+    .lang-btn {
+      background: transparent; color: #CBD5E1; border: none;
+      padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--teal); color: #fff; }
+    .tour-btn {
+      background: #F59E0B; color: #0F2942; border: none;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tour-btn:hover { background: #FBBF24; }
+
+    /* Manageability Strip */
+    .trust-strip {
+      background: var(--teal-pale);
+      border-bottom: 1px solid #99F6E4;
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* Main Tabs */
+    .main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 44px; }
+    .nav-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .nav-tab {
+      background: var(--card); color: var(--navy);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { border-color: var(--teal); }
+    .nav-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Shared Cards & Pills */
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .card-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .state-btn {
+      background: var(--card); border: 1.5px solid var(--border); color: var(--slate);
+      padding: 8px 13px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .state-btn:hover { border-color: var(--navy); }
+    .state-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* =======================================================
+       A. SENIOR HUB (NON-TOUCH E-INK + 3 PHYSICAL BUTTONS)
+       ======================================================= */
+    .hub-shell {
+      background: linear-gradient(145deg, #D9C3A8, #C4A27D);
+      border: 4px solid var(--wood-dark);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 12px 26px rgba(15, 41, 66, 0.14);
+    }
+    .eink-screen {
+      border: 3px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.2s ease;
+    }
+    .eink-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      border-bottom: 1.5px solid rgba(30,41,59,0.14);
+      padding-bottom: 8px;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; color: #fff;
+      letter-spacing: 0.4px;
+    }
+    .eink-center { text-align: center; padding: 18px 8px; }
+    .eink-icon-wrap {
+      width: 58px; height: 58px; border-radius: 50%;
+      margin: 0 auto 12px; display: grid; place-items: center;
+    }
+    .eink-headline {
+      font-size: 26px; font-weight: 800; color: var(--navy);
+      line-height: 1.18; margin-bottom: 8px;
+    }
+    .eink-action {
+      font-size: 16px; font-weight: 600; color: var(--slate);
+    }
+    .voice-bubble {
+      background: rgba(255,255,255,0.88);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px; font-weight: 600; color: var(--teal-dark);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .hub-buttons {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 16px;
+    }
+    .phys-btn {
+      border: 2px solid rgba(0,0,0,0.18);
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      padding: 15px 8px;
+      font-size: 15px; font-weight: 800; color: #fff;
+      cursor: pointer; text-align: center;
+      transition: transform 0.08s ease;
+    }
+    .phys-btn:active { transform: translateY(2px); }
+    .btn-good { background: var(--teal); }
+    .btn-repeat { background: var(--amber); }
+    .btn-sos { background: var(--red); }
+    .hub-note {
+      margin-top: 10px; font-size: 12.5px; color: #4A3520;
+      text-align: center; font-weight: 700;
+    }
+
+    /* =======================================================
+       B. KITCHEN HALO BEACON
+       ======================================================= */
+    .beacon-stage {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 20px 14px;
+      background: #F1F5F9; border-radius: 14px; border: 1.5px solid var(--border);
+    }
+    .beacon-halo {
+      width: 196px; height: 196px; border-radius: 50%;
+      background: #fff;
+      display: grid; place-items: center;
+      border: 14px solid #CBD5E1;
+      box-shadow: 0 0 0 6px rgba(203,213,225,0.28), 0 12px 24px rgba(15,41,66,0.12);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .beacon-halo.halo-calm {
+      border-color: #10B981;
+      box-shadow: 0 0 28px rgba(16,185,129,0.45);
+    }
+    .beacon-halo.halo-amber {
+      border-color: #F59E0B;
+      box-shadow: 0 0 32px rgba(245,158,11,0.55);
+    }
+    .beacon-halo.halo-hazard {
+      border-color: #EA580C;
+      box-shadow: 0 0 38px rgba(234,88,12,0.65);
+    }
+    .beacon-halo.halo-red {
+      border-color: #DC2626;
+      box-shadow: 0 0 42px rgba(220,38,38,0.75);
+    }
+    .beacon-core {
+      width: 128px; height: 128px; border-radius: 50%;
+      background: #F8FAFC; border: 2px solid #CBD5E1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 10px;
+    }
+    .beacon-core strong { font-size: 14px; color: var(--navy); }
+    .beacon-core span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .pause-banner {
+      margin-top: 14px; width: 100%;
+      border-radius: 10px; padding: 12px 14px;
+      font-size: 13.5px; font-weight: 700;
+      border: 1.5px solid var(--border); background: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .action-btn {
+      background: var(--navy); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn.teal { background: var(--teal); }
+    .action-btn.red { background: var(--red); }
+    .action-btn.amber { background: var(--amber); }
+    .action-btn.outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    /* =======================================================
+       C. CAREGIVER MOBILE APP
+       ======================================================= */
+    .phone-frame {
+      max-width: 390px; margin: 0 auto;
+      background: #F8FAFC;
+      border: 5px solid var(--navy);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(15,41,66,0.16);
+    }
+    .phone-hdr {
+      padding: 14px 18px; color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .phone-hdr h3 { font-size: 16px; font-weight: 800; }
+    .phone-hdr span { font-size: 12px; opacity: 0.92; font-weight: 600; }
+    .phone-body { padding: 16px; min-height: 410px; }
+    .app-card {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 13px 14px; margin-bottom: 12px;
+    }
+    .app-card h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; color: var(--navy); }
+    .app-card p { font-size: 13.5px; color: var(--slate); }
+
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .step-chip {
+      text-align: center; padding: 6px 4px; border-radius: 8px;
+      font-size: 11.5px; font-weight: 700;
+      background: #E2E8F0; color: var(--muted); cursor: pointer; border: none;
+    }
+    .step-chip.done { background: var(--green-pale); color: var(--green); border: 1px solid var(--green); }
+    .step-chip.active { background: var(--navy); color: #fff; }
+
+    .phone-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1.5px solid var(--border); background: #fff;
+    }
+    .pnav-btn {
+      padding: 10px 4px; border: none; background: transparent;
+      font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .pnav-btn.active { color: var(--teal-dark); background: var(--teal-pale); }
+
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; margin-bottom: 10px;
+    }
+
+    /* =======================================================
+       D. END-TO-END FLOW DIAGRAM (STOVE LEFT ON)
+       ======================================================= */
+    .flow-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 960px) { .flow-grid { grid-template-columns: 1fr 1fr; } }
+    .flow-node {
+      background: #fff; border: 2px solid var(--border); border-radius: 14px;
+      padding: 16px; position: relative;
+    }
+    .flow-num {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 8px;
+    }
+    .flow-node h4 { font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
+    .flow-node p { font-size: 13.5px; color: var(--slate); }
+
+    .branch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 800px) { .branch-grid { grid-template-columns: 1fr; } }
+    .branch-box {
+      border-radius: 14px; padding: 16px 18px; border: 2px solid;
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px;
+      border-left: 5px solid var(--teal);
+      font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      max-width: 360px; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <h1>NISHCHINT — Interactive Wireframes</h1>
+          <p>Safety before care. &nbsp;|&nbsp; Team DreamProd (IIT Gandhinagar) &nbsp;|&nbsp; ProdSprint 2027</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <div class="lang-group" role="group" aria-label="Senior hub language">
+          <button class="lang-btn active" id="lang-en" onclick="setLang('en')">English</button>
+          <button class="lang-btn" id="lang-ta" onclick="setLang('ta')">தமிழ்</button>
+          <button class="lang-btn" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
+        </div>
+        <button class="tour-btn" id="btn-tour" onclick="runGuidedTour()">▶ Run Stove Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MANAGEABILITY STRIP -->
+  <div class="trust-strip">
+    Target 3-minute setup &nbsp;&bull;&nbsp; No app needed for the senior &nbsp;&bull;&nbsp; No subscription for local safety &nbsp;&bull;&nbsp; Zero cameras
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main">
+    <nav class="nav-tabs" aria-label="Wireframe sections">
+      <button class="nav-tab active" id="tab-hub" onclick="openTab('hub')">A. Senior Hub (5 States)</button>
+      <button class="nav-tab" id="tab-beacon" onclick="openTab('beacon')">B. Kitchen Beacon &amp; Cook Pause</button>
+      <button class="nav-tab" id="tab-app" onclick="openTab('app')">C. Caregiver App (5 Screens)</button>
+      <button class="nav-tab" id="tab-flow" onclick="openTab('flow')">D. End-to-End Stove Flow</button>
+    </nav>
+
+    <!-- =====================================================
+         SECTION A: SENIOR HUB (5 E-INK SCREENS + 3 BUTTONS)
+         ===================================================== -->
+    <section class="section active" id="sec-hub">
+      <div class="pill-row">
+        <button class="state-btn active" id="hs-calm" onclick="setHubState('calm')"><span class="dot" style="background:var(--green)"></span>1. Calm / All Safe</button>
+        <button class="state-btn" id="hs-routine" onclick="setHubState('routine')"><span class="dot" style="background:var(--amber)"></span>2. Routine (Medicine)</button>
+        <button class="state-btn" id="hs-hazard" onclick="setHubState('hazard')"><span class="dot" style="background:var(--orange)"></span>3. Hazard (Stove On)</button>
+        <button class="state-btn" id="hs-emergency" onclick="setHubState('emergency')"><span class="dot" style="background:var(--red)"></span>4. Emergency (Calls)</button>
+        <button class="state-btn" id="hs-resolved" onclick="setHubState('resolved')"><span class="dot" style="background:var(--teal)"></span>5. Confirmed Safe</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Interactive Non-Touch Teak E-Ink Hub -->
+        <div class="hub-shell">
+          <div class="eink-screen" id="eink-screen" style="background: var(--green-pale);">
+            <div class="eink-top">
+              <span id="hub-clock">TUE &bull; 8:15 AM</span>
+              <span class="status-badge" id="hub-badge" style="background: var(--green);">✓ ALL SAFE</span>
+            </div>
+            <div class="eink-center">
+              <div class="eink-icon-wrap" id="hub-icon" style="background: var(--green);"></div>
+              <div class="eink-headline" id="hub-headline">Home Is Safe</div>
+              <div class="eink-action" id="hub-action">Stove off &bull; Geyser off &bull; Door bolted</div>
+            </div>
+            <div class="voice-bubble" id="hub-voice">
+              <span>🔊</span><span id="hub-voice-txt">Calm standby — zero cameras, offline local safety active.</span>
+            </div>
+          </div>
+
+          <!-- 3 Physical Buttons Only -->
+          <div class="hub-buttons">
+            <button class="phys-btn btn-good" id="btn-all-good" onclick="pressAllGood()">ALL GOOD</button>
+            <button class="phys-btn btn-repeat" id="btn-repeat" onclick="pressRepeat()">REPEAT</button>
+            <button class="phys-btn btn-sos" id="btn-sos" onclick="pressSOS()">SOS (HOLD 3s)</button>
+          </div>
+          <div class="hub-note">Non-touch glare-free display &bull; 3 physical tactile buttons only &bull; Up to 24-hr battery target</div>
+        </div>
+
+        <!-- Right: UX Rationale & Synced State Summary -->
+        <div class="card">
+          <div class="card-title" id="hub-guide-title">Screen 1 of 5: Calm / All Safe</div>
+          <div class="card-sub" id="hub-guide-sub">Designed for low digital literacy and possible hearing loss — one message and one action per screen.</div>
+
+          <div class="app-card" style="border-color: var(--teal); background: var(--teal-pale);">
+            <h4>Senior-First Interaction</h4>
+            <p id="hub-guide-ux">Color is never the only signal: every state pairs a color, a bold icon, a clear status word, and a calm neutral voice prompt in English, Tamil, or Hindi.</p>
+          </div>
+
+          <div class="app-card">
+            <h4>Free Local vs. Optional Paid Plan</h4>
+            <p id="hub-guide-plan"><strong>Included free (no subscription):</strong> Tabletop display, neutral voice, kitchen beacon halo, and automatic geyser cutoff (works offline with up to 24-hr battery target).<br><strong>Optional ₹99/month* plan:</strong> Adds cellular backup + automatic phone calls to family &amp; neighbour + remote caregiver app alerts.</p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+            <button class="action-btn teal" onclick="openTab('beacon')">See Synced Kitchen Beacon &rarr;</button>
+            <button class="action-btn outline" onclick="openTab('app')">See Caregiver App &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION B: KITCHEN BEACON & DOUBLE-TAP 2-HR COOK PAUSE
+         ===================================================== -->
+    <section class="section" id="sec-beacon">
+      <div class="pill-row">
+        <button class="state-btn active" id="bs-calm" onclick="setBeaconState('calm')"><span class="dot" style="background:var(--green)"></span>Calm Night-Light</button>
+        <button class="state-btn" id="bs-amber" onclick="setBeaconState('amber')"><span class="dot" style="background:var(--amber)"></span>Amber (Routine / Cook Pause)</button>
+        <button class="state-btn" id="bs-hazard" onclick="setBeaconState('hazard')"><span class="dot" style="background:var(--orange)"></span>Orange (Stove Hazard)</button>
+        <button class="state-btn" id="bs-red" onclick="setBeaconState('red')"><span class="dot" style="background:var(--red)"></span>Red (Emergency Siren)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="beacon-stage">
+          <div class="beacon-halo halo-calm" id="beacon-halo" onclick="doubleTapPause()" title="Click to toggle 2-Hr Cook Pause">
+            <div class="beacon-core">
+              <strong id="beacon-word">✓ CALM</strong>
+              <span id="beacon-sub">Warm kitchen night-light</span>
+            </div>
+          </div>
+
+          <div class="pause-banner" id="pause-banner">
+            <div>
+              <div id="pause-status" style="color:var(--navy)">Cook Pause: OFF</div>
+              <div id="pause-detail" style="font-size:12.5px; color:var(--muted); font-weight:500;">Double-tap beacon when cooking long meals or when house help visits.</div>
+            </div>
+            <button class="action-btn amber" id="btn-pause-toggle" onclick="doubleTapPause()">Double-Tap: 2-Hr Pause</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Kitchen Halo Beacon (Plug-in 2nd Room Sync)</div>
+          <div class="card-sub">Plugs directly into a kitchen wall socket — syncs offline with the bedroom/living-room hub.</div>
+
+          <div class="app-card">
+            <h4>Why Two Rooms Matter</h4>
+            <p>A bedroom hub alone can be missed while cooking. Both the tabletop hub and kitchen beacon speak and glow together so the senior sees and hears warnings immediately.</p>
+          </div>
+          <div class="app-card" style="border-color: var(--amber); background: var(--amber-pale);">
+            <h4>Double-Tap 2-Hour Cook Pause (Prevents False Alarms)</h4>
+            <p>Double-tapping the front dome silences <strong>unattended stove reminders</strong> for 2 hours during long festival cooking or maid visits — while <strong>gas-leak emergency alerts stay 100% active</strong>.</p>
+          </div>
+          <div class="app-card">
+            <h4>Color + Icon + Word Paired</h4>
+            <p><strong>Green (✓ Calm):</strong> Night-light standby &bull; <strong>Amber (⏸ Pause / Routine):</strong> Soft glow &bull; <strong>Orange (⚠ Hazard):</strong> Pulsing ring + voice &bull; <strong>Red (🚨 Emergency):</strong> Flashing siren.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION C: CAREGIVER APP (5 SCREENS)
+         ===================================================== -->
+    <section class="section" id="sec-app">
+      <div class="pill-row">
+        <button class="state-btn active" id="as-setup" onclick="setAppScreen('setup')">1. Setup Flow (Target 3 Min)</button>
+        <button class="state-btn" id="as-calm" onclick="setAppScreen('calm')"><span class="dot" style="background:var(--green)"></span>2. Calm Home</button>
+        <button class="state-btn" id="as-urgent" onclick="setAppScreen('urgent')"><span class="dot" style="background:var(--red)"></span>3. Urgent Alert</button>
+        <button class="state-btn" id="as-resolved" onclick="setAppScreen('resolved')"><span class="dot" style="background:var(--teal)"></span>4. Resolved Summary</button>
+        <button class="state-btn" id="as-settings" onclick="setAppScreen('settings')">5. Settings, Plan &amp; Health</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mobile Phone Frame -->
+        <div>
+          <div class="phone-frame">
+            <div class="phone-hdr" id="phone-hdr" style="background: var(--navy);">
+              <div>
+                <h3 id="phone-title">Target 3-Min Setup</h3>
+                <span id="phone-sub">Caregiver phone only &bull; No senior app</span>
+              </div>
+              <span id="phone-plan-pill" style="background:rgba(255,255,255,0.2); padding:4px 8px; border-radius:999px;">Backup Plan ON</span>
+            </div>
+
+            <div class="phone-body" id="phone-body"></div>
+
+            <div class="phone-nav">
+              <button class="pnav-btn active" id="pnav-setup" onclick="setAppScreen('setup')">Setup</button>
+              <button class="pnav-btn" id="pnav-calm" onclick="setAppScreen('calm')">Calm</button>
+              <button class="pnav-btn" id="pnav-urgent" onclick="setAppScreen('urgent')">Alerts</button>
+              <button class="pnav-btn" id="pnav-settings" onclick="setAppScreen('settings')">Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Context Card -->
+        <div class="card">
+          <div class="card-title" id="app-info-title">Caregiver Screen 1 of 5: Target 3-Minute Setup</div>
+          <div class="card-sub" id="app-info-sub">Only the adult child uses the app during setup and optional remote alerts.</div>
+
+          <div class="app-card" style="border-color: var(--teal); background: var(--teal-pale);">
+            <h4>Calm by Default</h4>
+            <p>The app never shows activity timelines, room-movement graphs, or video feeds. It stays quiet while the senior manages routine safety independently, interrupting only when human help is genuinely needed.</p>
+          </div>
+
+          <div class="app-card">
+            <h4>What Happened / What NISHCHINT Did / What You Can Do</h4>
+            <p>When an urgent alert fires on the optional ₹99/month* backup plan, every notification follows a 3-part structure so a distant child can act in seconds without panic.</p>
+          </div>
+
+          <div class="app-card">
+            <h4>Try Interactive Controls</h4>
+            <p>Step through all 4 setup screens, switch between <strong>Free Local Only</strong> and <strong>Optional ₹99/month* Backup Calls</strong> inside Settings, or tap <strong>Mark Resolved</strong> on the Urgent Alert screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION D: END-TO-END FLOW DIAGRAM (STOVE LEFT ON)
+         ===================================================== -->
+    <section class="section" id="sec-flow">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div class="card-title">End-to-End Flow: Kitchen Gas Stove Left On</div>
+            <div class="card-sub" style="margin-bottom:0;">Click any stage below to preview the exact screen across Hub, Beacon, and App.</div>
+          </div>
+          <button class="action-btn teal" onclick="runGuidedTour()">▶ Animate Full Flow</button>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-node" style="border-color: var(--navy); cursor:pointer;" onclick="openTab('hub'); setHubState('hazard');">
+            <span class="flow-num" style="background: var(--navy);">1. SENSE (OFFLINE)</span>
+            <h4>Gas Stove Sensor</h4>
+            <p>Detects stove staying hot past 20 minutes above the burner. Sends local wireless alert to Hub &amp; Beacon.</p>
+          </div>
+
+          <div class="flow-node" style="border-color: var(--orange); cursor:pointer;" onclick="openTab('beacon'); setBeaconState('hazard');">
+            <span class="flow-num" style="background: var(--orange);">2. ASSIST (FREE LOCAL)</span>
+            <h4>Hub + Kitchen Beacon</h4>
+            <p>Both rooms glow orange and play a calm neutral voice: <em>"Please check the kitchen stove."</em></p>
+          </div>
+
+          <div class="flow-node" style="border-color: var(--green); cursor:pointer;" onclick="openTab('hub'); setHubState('resolved');">
+            <span class="flow-num" style="background: var(--green);">3. VERIFY (LOCAL)</span>
+            <h4>5–10 Min Window</h4>
+            <p>Sensor confirms stove cools down and senior presses <strong>ALL GOOD</strong>. (For geyser, plug auto-cuts power.)</p>
+          </div>
+
+          <div class="flow-node" style="border-color: var(--red); cursor:pointer;" onclick="openTab('app'); setAppScreen('urgent');">
+            <span class="flow-num" style="background: var(--red);">4. ESCALATE (OPTIONAL*)</span>
+            <h4>App + Phone Calls</h4>
+            <p>Only if unresolved: optional ₹99/mo* plan alerts Caregiver App and places automatic local-language calls to Family &amp; Neighbour.</p>
+          </div>
+        </div>
+
+        <div class="branch-grid">
+          <div class="branch-box" style="background: var(--green-pale); border-color: var(--green);">
+            <h4 style="color: var(--green); font-size:15px; margin-bottom:6px;">✓ Path A — Senior Resolves Locally (Pilot Goal: ≥70%*)</h4>
+            <p style="font-size:14px;">Meera turns off the stove and taps <strong>ALL GOOD</strong>. Hub confirms <em>"Thank you — Home is safe."</em> Beacon returns to calm night-light. <strong>Daughter is never disturbed.</strong> Works 100% free without subscription.</p>
+            <button class="action-btn teal" style="margin-top:10px;" onclick="openTab('hub'); setHubState('resolved');">Preview Confirmed Safe Screen</button>
+          </div>
+
+          <div class="branch-box" style="background: var(--red-pale); border-color: var(--red);">
+            <h4 style="color: var(--red); font-size:15px; margin-bottom:6px;">🚨 Path B — Unresolved or Emergency (Optional ₹99/mo* Plan)</h4>
+            <p style="font-size:14px;">No response after local alerts (or immediate SOS / gas leak): Cellular backup places automatic Tamil/Hindi phone calls to <strong>Ananya (daughter)</strong> and <strong>Flat 4B Neighbour / RWA Guard</strong> (zero neighbour app required).</p>
+            <button class="action-btn red" style="margin-top:10px;" onclick="openTab('app'); setAppScreen('urgent');">Preview Urgent Alert Screen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =======================================================
+    // STATE & TRILINGUAL COPY (English / Tamil / Hindi)
+    // =======================================================
+    let currentLang = "en";
+    let currentHub = "calm";
+    let currentBeacon = "calm";
+    let cookPauseOn = false;
+    let currentApp = "setup";
+    let setupStep = 1;
+    let paidPlanEnabled = true;
+
+    const ICONS_SVG = {
+      calm: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      routine: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="7" width="16" height="10" rx="5"/><line x1="12" y1="7" x2="12" y2="17"/></svg>',
+      hazard: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1.5 3 2 3 0-3 1-5 1-7z"/></svg>',
+      emergency: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>',
+      resolved: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9.5"/></svg>'
+    };
+
+    const HUB_COPY = {
+      en: {
+        calm: {
+          badge: "✓ ALL SAFE", bg: "#ECFDF5", col: "#059669",
+          head: "Home Is Safe",
+          act: "Stove off • Geyser off • Door bolted",
+          voice: "Calm standby — local offline safety is active.",
+          guideTitle: "Screen 1 of 5: Calm / All Safe",
+          guideSub: "Clear reassurance at a glance. Zero surveillance, zero clutter."
+        },
+        routine: {
+          badge: "💊 ROUTINE", bg: "#FFFBEB", col: "#D97706",
+          head: "Morning Medicine Time",
+          act: "Medicine box unopened • Press ALL GOOD when taken",
+          voice: "Neutral voice: \"Good morning. Please check your morning medicine.\"",
+          guideTitle: "Screen 2 of 5: Routine Reminder (Local Only)",
+          guideSub: "Gentle local prompt only by default — family is never disturbed."
+        },
+        hazard: {
+          badge: "⚠ HAZARD", bg: "#FFF7ED", col: "#EA580C",
+          head: "CHECK KITCHEN STOVE",
+          act: "Hot for 20 min • Turn off stove & press ALL GOOD",
+          voice: "Neutral voice: \"Please check the kitchen gas stove.\"",
+          guideTitle: "Screen 3 of 5: Potential Hazard (Stove Left On)",
+          guideSub: "Hub and kitchen beacon alert together, giving 5–10 min to self-resolve."
+        },
+        emergency: {
+          badge: "🚨 EMERGENCY", bg: "#FEF2F2", col: "#DC2626",
+          head: "CALLING FAMILY & NEIGHBOUR",
+          act: "Confirmed ringing Ananya & Flat 4B (Optional Plan*)",
+          voice: "Loud siren + voice: \"Help call connected to family and Flat 4B.\"",
+          guideTitle: "Screen 4 of 5: Emergency (Immediate Calls)",
+          guideSub: "Triggered by 3s SOS hold, gas leak, or unresolved hazard. Reports 'connected' only when cellular delivery is confirmed."
+        },
+        resolved: {
+          badge: "✓ CONFIRMED SAFE", bg: "#F0FDFA", col: "#0D9488",
+          head: "Thank You — Confirmed Safe",
+          act: "Stove is off • Family was not disturbed",
+          voice: "Neutral voice: \"Thank you. The kitchen stove is now safe.\"",
+          guideTitle: "Screen 5 of 5: Confirmed Safe / Thank You",
+          guideSub: "Sensor verifies the hazard cleared and returns the home to calm standby."
+        }
+      },
+      ta: {
+        calm: {
+          badge: "✓ பாதுகாப்பானது", bg: "#ECFDF5", col: "#059669",
+          head: "வீடு பாதுகாப்பாக உள்ளது",
+          act: "அடுப்பு ஆஃப் • கீசர் ஆஃப் • கதவு பூட்டு",
+          voice: "அமைதியான நிலை — கேமரா இல்லை, ஆஃப்லைன் பாதுகாப்பு செயலில்.",
+          guideTitle: "Screen 1 of 5: Calm / All Safe (Tamil)",
+          guideSub: "Local-language display and neutral Tamil voice prompt."
+        },
+        routine: {
+          badge: "💊 வழக்கம்", bg: "#FFFBEB", col: "#D97706",
+          head: "காலை மருந்து நேரம்",
+          act: "மருந்து பெட்டி திறக்கவில்லை • எடுத்ததும் ALL GOOD அழுத்தவும்",
+          voice: "குரல்: \"காலை வணக்கம். உங்கள் காலை மருந்தை சரிபார்க்கவும்.\"",
+          guideTitle: "Screen 2 of 5: Routine Reminder (Tamil)",
+          guideSub: "Local Tamil prompt only — family stays undisturbed."
+        },
+        hazard: {
+          badge: "⚠ எச்சரிக்கை", bg: "#FFF7ED", col: "#EA580C",
+          head: "சமையல் அடுப்பைப் பார்க்கவும்",
+          act: "20 நிமிடம் சூடாக உள்ளது • அணைத்து ALL GOOD அழுத்தவும்",
+          voice: "குரல்: \"தயவுசெய்து சமையலறை கேஸ் அடுப்பை சரிபார்க்கவும்.\"",
+          guideTitle: "Screen 3 of 5: Stove Hazard (Tamil)",
+          guideSub: "Both rooms speak calmly in Tamil so the senior resolves it independently."
+        },
+        emergency: {
+          badge: "🚨 அவசரம்", bg: "#FEF2F2", col: "#DC2626",
+          head: "குடும்பம் & அண்டை வீட்டிற்கு அழைப்பு",
+          act: "அனன்யா & பிளாட் 4B-க்கு அழைப்பு இணைந்தது*",
+          voice: "குரல்: \"உதவி அழைப்பு குடும்பம் மற்றும் அண்டை வீட்டிற்கு இணைக்கப்பட்டது.\"",
+          guideTitle: "Screen 4 of 5: Emergency Call (Tamil)",
+          guideSub: "Automatic Tamil voice calls to daughter and Flat 4B neighbour."
+        },
+        resolved: {
+          badge: "✓ உறுதி செய்யப்பட்டது", bg: "#F0FDFA", col: "#0D9488",
+          head: "நன்றி — வீடு பாதுகாப்பானது",
+          act: "அடுப்பு அணைக்கப்பட்டது • குடும்பத்திற்கு தொந்தரவு இல்லை",
+          voice: "குரல்: \"நன்றி. சமையல் அடுப்பு இப்போது பாதுகாப்பாக உள்ளது.\"",
+          guideTitle: "Screen 5 of 5: Confirmed Safe (Tamil)",
+          guideSub: "Sensor verifies stove cooled down and confirms safe in Tamil."
+        }
+      },
+      hi: {
+        calm: {
+          badge: "✓ सब सुरक्षित", bg: "#ECFDF5", col: "#059669",
+          head: "घर सुरक्षित है",
+          act: "गैस बंद • गीज़र बंद • दरवाज़ा बंद",
+          voice: "शांत स्थिति — कोई कैमरा नहीं, ऑफ़लाइन सुरक्षा चालू है।",
+          guideTitle: "Screen 1 of 5: Calm / All Safe (Hindi)",
+          guideSub: "Local-language display and neutral Hindi voice prompt."
+        },
+        routine: {
+          badge: "💊 नियमित", bg: "#FFFBEB", col: "#D97706",
+          head: "सुबह की दवाई का समय",
+          act: "दवाई डिब्बा बंद है • लेने के बाद ALL GOOD दबाएँ",
+          voice: "आवाज़: \"नमस्ते। कृपया अपनी सुबह की दवाई देख लें।\"",
+          guideTitle: "Screen 2 of 5: Routine Reminder (Hindi)",
+          guideSub: "Local Hindi prompt only — family stays undisturbed."
+        },
+        hazard: {
+          badge: "⚠ सावधान", bg: "#FFF7ED", col: "#EA580C",
+          head: "रसोई का गैस स्टोव जाँचें",
+          act: "20 मिनट से चालू • बंद करके ALL GOOD दबाएँ",
+          voice: "आवाज़: \"कृपया रसोई का गैस स्टोव जाँच लें।\"",
+          guideTitle: "Screen 3 of 5: Stove Hazard (Hindi)",
+          guideSub: "Both rooms speak calmly in Hindi so the senior resolves it independently."
+        },
+        emergency: {
+          badge: "🚨 आपातकाल", bg: "#FEF2F2", col: "#DC2626",
+          head: "परिवार व पड़ोसी को कॉल जारी",
+          act: "अनन्या और फ्लैट 4B से कॉल जुड़ा*",
+          voice: "आवाज़: \"मदद के लिए परिवार और पड़ोसी को कॉल जुड़ गया है।\"",
+          guideTitle: "Screen 4 of 5: Emergency Call (Hindi)",
+          guideSub: "Automatic Hindi voice calls to daughter and Flat 4B neighbour."
+        },
+        resolved: {
+          badge: "✓ सुरक्षित पुष्टि", bg: "#F0FDFA", col: "#0D9488",
+          head: "धन्यवाद — घर सुरक्षित है",
+          act: "गैस बंद है • परिवार को परेशान नहीं किया गया",
+          voice: "आवाज़: \"धन्यवाद। रसोई का स्टोव अब सुरक्षित है।\"",
+          guideTitle: "Screen 5 of 5: Confirmed Safe (Hindi)",
+          guideSub: "Sensor verifies stove cooled down and confirms safe in Hindi."
+        }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function openTab(name) {
+      ["hub", "beacon", "app", "flow"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("active", k === name);
+        document.getElementById("sec-" + k).classList.toggle("active", k === name);
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      ["en", "ta", "hi"].forEach(l => document.getElementById("lang-" + l).classList.toggle("active", l === lang));
+      renderHub();
+      showToast("Senior Hub language switched to " + (lang === "en" ? "English" : lang === "ta" ? "Tamil (தமிழ்)" : "Hindi (हिन्दी)"));
+    }
+
+    function setHubState(st) {
+      currentHub = st;
+      ["calm", "routine", "hazard", "emergency", "resolved"].forEach(k => {
+        document.getElementById("hs-" + k).classList.toggle("active", k === st);
+      });
+      renderHub();
+      // Sync Kitchen Beacon automatically
+      if (st === "calm" || st === "resolved") setBeaconState("calm", true);
+      else if (st === "routine") setBeaconState("amber", true);
+      else if (st === "hazard") setBeaconState("hazard", true);
+      else if (st === "emergency") setBeaconState("red", true);
+    }
+
+    function renderHub() {
+      const d = HUB_COPY[currentLang][currentHub];
+      const scr = document.getElementById("eink-screen");
+      scr.style.background = d.bg;
+      const badge = document.getElementById("hub-badge");
+      badge.textContent = d.badge;
+      badge.style.background = d.col;
+      const icon = document.getElementById("hub-icon");
+      icon.style.background = d.col;
+      icon.innerHTML = ICONS_SVG[currentHub];
+      document.getElementById("hub-headline").textContent = d.head;
+      document.getElementById("hub-action").textContent = d.act;
+      document.getElementById("hub-voice-txt").textContent = d.voice;
+      document.getElementById("hub-guide-title").textContent = d.guideTitle;
+      document.getElementById("hub-guide-sub").textContent = d.guideSub;
+    }
+
+    function pressAllGood() {
+      if (currentHub === "hazard" || currentHub === "routine") {
+        setHubState("resolved");
+        showToast("Senior pressed ALL GOOD → Sensor verified safe. Family stayed undisturbed.");
+      } else if (currentHub === "emergency") {
+        setHubState("resolved");
+        showToast("Emergency cleared locally → Confirmation sent to family & neighbour.");
+      } else {
+        setHubState("calm");
+        showToast("ALL GOOD pressed → Home confirmed safe.");
+      }
+    }
+
+    function pressRepeat() {
+      const txt = document.getElementById("hub-voice-txt").textContent;
+      showToast("Replaying neutral voice clearly: " + txt);
+    }
+
+    function pressSOS() {
+      setHubState("emergency");
+      if (!paidPlanEnabled) {
+        showToast("SOS held 3s → Local siren active in both rooms (enable Optional ₹99/mo* plan in Settings for cellular calls).");
+      } else {
+        showToast("SOS held 3s → Immediate siren + automatic calls to Ananya & Flat 4B neighbour.");
+      }
+    }
+
+    // =======================================================
+    // SECTION B: KITCHEN BEACON
+    // =======================================================
+    function setBeaconState(st, silent) {
+      currentBeacon = st;
+      ["calm", "amber", "hazard", "red"].forEach(k => {
+        document.getElementById("bs-" + k).classList.toggle("active", k === st);
+      });
+      const halo = document.getElementById("beacon-halo");
+      halo.className = "beacon-halo halo-" + st;
+      const w = document.getElementById("beacon-word");
+      const s = document.getElementById("beacon-sub");
+      if (st === "calm") { w.textContent = "✓ CALM"; s.textContent = "Warm kitchen night-light"; }
+      else if (st === "amber") { w.textContent = cookPauseOn ? "⏸ 2-HR PAUSE" : "💊 ROUTINE"; s.textContent = cookPauseOn ? "Stove alerts paused (Gas leak ON)" : "Gentle local reminder glow"; }
+      else if (st === "hazard") { w.textContent = "⚠ CHECK STOVE"; s.textContent = "Pulsing orange + neutral voice"; }
+      else if (st === "red") { w.textContent = "🚨 EMERGENCY"; s.textContent = "Flashing siren + help calls*"; }
+      if (!silent) showToast("Kitchen Beacon state: " + w.textContent);
+    }
+
+    function doubleTapPause() {
+      cookPauseOn = !cookPauseOn;
+      const ps = document.getElementById("pause-status");
+      const pd = document.getElementById("pause-detail");
+      const pb = document.getElementById("btn-pause-toggle");
+      if (cookPauseOn) {
+        ps.textContent = "Cook Pause: ON (2:00 hrs remaining)";
+        ps.style.color = "#D97706";
+        pd.textContent = "Unattended stove prompts paused for cooking/maid visits. Gas-leak emergency alerts stay 100% ON.";
+        pb.textContent = "End Cook Pause";
+        setBeaconState("amber", true);
+        showToast("2-Hr Cook Pause active — stove reminders muted, gas-leak alerts still ON.");
+      } else {
+        ps.textContent = "Cook Pause: OFF";
+        ps.style.color = "#0F2942";
+        pd.textContent = "Double-tap beacon when cooking long meals or when house help visits.";
+        pb.textContent = "Double-Tap: 2-Hr Pause";
+        setBeaconState("calm", true);
+        showToast("Cook Pause ended — full stove & gas monitoring active.");
+      }
+    }
+
+    // =======================================================
+    // SECTION C: CAREGIVER APP (5 SCREENS)
+    // =======================================================
+    function setAppScreen(scr) {
+      currentApp = scr;
+      ["setup", "calm", "urgent", "resolved", "settings"].forEach(k => {
+        document.getElementById("as-" + k).classList.toggle("active", k === scr);
+      });
+      ["setup", "calm", "urgent", "settings"].forEach(k => {
+        const el = document.getElementById("pnav-" + k);
+        if (el) el.classList.toggle("active", k === scr || (scr === "resolved" && k === "urgent"));
+      });
+      renderApp();
+    }
+
+    function setSetupStep(n) {
+      setupStep = n;
+      renderApp();
+    }
+
+    function togglePlan() {
+      paidPlanEnabled = !paidPlanEnabled;
+      renderApp();
+      showToast(paidPlanEnabled
+        ? "Optional ₹99/month* Backup Call Plan enabled."
+        : "Free Local Safety Only mode selected — zero monthly subscription.");
+    }
+
+    function renderApp() {
+      const hdr = document.getElementById("phone-hdr");
+      const title = document.getElementById("phone-title");
+      const sub = document.getElementById("phone-sub");
+      const pill = document.getElementById("phone-plan-pill");
+      const body = document.getElementById("phone-body");
+      const infoT = document.getElementById("app-info-title");
+      const infoS = document.getElementById("app-info-sub");
+
+      pill.textContent = paidPlanEnabled ? "Backup Plan ON*" : "Free Local Only";
+
+      if (currentApp === "setup") {
+        hdr.style.background = "#0F2942";
+        title.textContent = "Target 3-Min Setup";
+        sub.textContent = "Step " + setupStep + " of 4 • Caregiver phone only";
+        infoT.textContent = "Caregiver Screen 1 of 5: Target 3-Minute Setup";
+        infoS.textContent = "QR pair → Language → Add Neighbour/Guard → Test Alert. Senior never installs an app.";
+
+        const stepContent = {
+          1: `<div class="app-card" style="border-color:var(--teal); background:var(--teal-pale);">
+                <h4>Step 1: Scan Hub QR Code</h4>
+                <p>✓ Tabletop Hub &amp; Kitchen Beacon linked.<br>✓ 4 retrofit modules paired automatically (Stove, Auto-Off Plug, Main Door, Bathroom).</p>
+              </div>
+              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(2)">Next: Choose Language &rarr;</button>`,
+          2: `<div class="app-card">
+                <h4>Step 2: Choose Hub Voice &amp; Language</h4>
+                <p style="margin-bottom:8px;">Defaults to polite neutral system voice (reduces nagging friction).</p>
+                <div style="display:flex; gap:6px;">
+                  <button class="state-btn ${currentLang==='en'?'active':''}" onclick="setLang('en'); renderApp();">English</button>
+                  <button class="state-btn ${currentLang==='ta'?'active':''}" onclick="setLang('ta'); renderApp();">தமிழ்</button>
+                  <button class="state-btn ${currentLang==='hi'?'active':''}" onclick="setLang('hi'); renderApp();">हिन्दी</button>
+                </div>
+              </div>
+              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(3)">Next: Add Trusted Contacts &rarr;</button>`,
+          3: `<div class="app-card">
+                <h4>Step 3: Add Trusted Call Contacts (Optional Plan*)</h4>
+                <p><strong>1st Call:</strong> Ananya (Daughter — Bengaluru)<br><strong>2nd Call:</strong> Mrs. Lakshmi (Flat 4B Neighbour)<br><strong>Backup:</strong> RWA Main Gate Guard Desk<br><span style="font-size:12px; color:var(--teal-dark);">Zero app required for neighbour or guard — they get a normal phone call.</span></p>
+              </div>
+              <button class="action-btn teal" style="width:100%;" onclick="setSetupStep(4)">Next: Test Alert &rarr;</button>`,
+          4: `<div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
+                <h4>Step 4: Quick Audio &amp; Button Test</h4>
+                <p>✓ Hub spoke test prompt clearly.<br>✓ Kitchen beacon halo blinked.<br>✓ Parent tapped ALL GOOD button.<br><strong>Ready! Zero cameras enabled.</strong></p>
+              </div>
+              <button class="action-btn teal" style="width:100%;" onclick="setAppScreen('calm'); showToast('Setup complete! App switched to Calm Home.');">Finish Setup &rarr; Calm Home</button>`
+        };
+
+        body.innerHTML = `
+          <div class="stepper">
+            <button class="step-chip ${setupStep===1?'active':setupStep>1?'done':''}" onclick="setSetupStep(1)">1. QR Pair</button>
+            <button class="step-chip ${setupStep===2?'active':setupStep>2?'done':''}" onclick="setSetupStep(2)">2. Voice</button>
+            <button class="step-chip ${setupStep===3?'active':setupStep>3?'done':''}" onclick="setSetupStep(3)">3. Contacts</button>
+            <button class="step-chip ${setupStep===4?'active':''}" onclick="setSetupStep(4)">4. Test</button>
+          </div>
+          ${stepContent[setupStep]}
+        `;
+      } else if (currentApp === "calm") {
+        hdr.style.background = "#0D9488";
+        title.textContent = "Calm Home";
+        sub.textContent = "Meera's Home • Chennai";
+        infoT.textContent = "Caregiver Screen 2 of 5: Calm Home";
+        infoS.textContent = "Quiet by default — confirms system readiness without spying on daily routines.";
+
+        body.innerHTML = `
+          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
+            <h4 style="color:var(--green); font-size:15px;">✓ ALL SAFE</h4>
+            <p>No active hazards. Parent is undisturbed.</p>
+          </div>
+          <div class="app-card">
+            <h4>Home Readiness</h4>
+            <p>✓ 4 of 4 modules online<br>✓ Hub backup battery: 100% (up to 24-hr target)<br>✓ Zero cameras &bull; Zero audio recording</p>
+          </div>
+          <div class="app-card">
+            <h4>Quick Actions</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+              <button class="action-btn amber" onclick="doubleTapPause(); renderApp();">${cookPauseOn ? 'End 2-Hr Cook Pause' : 'Start 2-Hr Cook Pause (Maid Visit)'}</button>
+              <button class="action-btn red" onclick="setAppScreen('urgent')">Simulate Unresolved Stove Alert &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (currentApp === "urgent") {
+        hdr.style.background = "#DC2626";
+        title.textContent = "🚨 Urgent Alert";
+        sub.textContent = "Unresolved Stove Hazard • Now";
+        infoT.textContent = "Caregiver Screen 3 of 5: Urgent Alert";
+        infoS.textContent = "Uses a crisp 3-part layout: What happened / What NISHCHINT did / What you can do.";
+
+        body.innerHTML = `
+          <div class="app-card" style="border-color:var(--red); background:var(--red-pale);">
+            <h4 style="color:var(--red);">1. WHAT HAPPENED</h4>
+            <p>Kitchen gas stove stayed hot past 20 min with no button response after local reminders.</p>
+          </div>
+          <div class="app-card" style="border-color:var(--orange); background:var(--orange-pale);">
+            <h4 style="color:var(--orange);">2. WHAT NISHCHINT DID</h4>
+            <p>${paidPlanEnabled
+              ? "✓ Alerted both rooms locally.<br>✓ Placed automatic Tamil phone calls to Ananya &amp; Flat 4B neighbour (connected)."
+              : "✓ Alerted both rooms locally.<br>⚠ Remote backup calls paused (Free Local Only mode active in Settings)."}</p>
+          </div>
+          <div class="app-card">
+            <h4>3. WHAT YOU CAN DO</h4>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+              <button class="action-btn red" onclick="showToast('Calling Meera (Parent) on mobile...')">📞 Call Parent Now</button>
+              <button class="action-btn" onclick="showToast('Calling Mrs. Lakshmi (Flat 4B Neighbour)...')">📞 Call Flat 4B Neighbour</button>
+              <button class="action-btn teal" onclick="setAppScreen('resolved')">✓ Mark Hazard Resolved &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (currentApp === "resolved") {
+        hdr.style.background = "#059669";
+        title.textContent = "✓ Resolved Summary";
+        sub.textContent = "Home returned to Calm";
+        infoT.textContent = "Caregiver Screen 4 of 5: Resolved Summary";
+        infoS.textContent = "Clear closure for both distant family and the local neighbour so nobody stays worried.";
+
+        body.innerHTML = `
+          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
+            <h4 style="color:var(--green); font-size:15px;">✓ STOVE SAFELY TURNED OFF</h4>
+            <p>Verified at 8:28 AM — gas stove cooled down and ALL GOOD button pressed.</p>
+          </div>
+          <div class="app-card">
+            <h4>Incident Timeline</h4>
+            <p>8:20 AM — Local voice alert in both rooms<br>8:25 AM — Automatic call to Ananya &amp; Flat 4B<br>8:27 AM — Flat 4B neighbour checked in<br>8:28 AM — Stove confirmed off; home back to Calm</p>
+          </div>
+          <button class="action-btn teal" style="width:100%;" onclick="setAppScreen('calm')">Return to Calm Home</button>
+        `;
+      } else if (currentApp === "settings") {
+        hdr.style.background = "#0F2942";
+        title.textContent = "Settings & Health";
+        sub.textContent = "Plan, modules & privacy";
+        infoT.textContent = "Caregiver Screen 5 of 5: Plan, Sensor Health & Privacy";
+        infoS.textContent = "Makes the Free Local vs. Optional ₹99/month* boundary completely transparent.";
+
+        body.innerHTML = `
+          <div class="toggle-row" style="border-color:var(--teal); background:var(--teal-pale);">
+            <div>
+              <strong style="font-size:13.5px; color:var(--navy);">Safety Plan Mode</strong>
+              <div style="font-size:12px; color:var(--slate);">${paidPlanEnabled ? "Optional ₹99/mo* Plan (Backup Calls + App Alerts ON)" : "Free Local Safety Only (No subscription — offline alerts ON)"}</div>
+            </div>
+            <button class="action-btn teal" style="padding:7px 10px; font-size:12px;" onclick="togglePlan()">Switch</button>
+          </div>
+
+          <div class="app-card">
+            <h4>Module Health &amp; Battery</h4>
+            <p>✓ Gas Stove Sensor — Ready (Plugged in)<br>✓ Auto-Off Smart Plug — Ready (Plugged in)<br>✓ Main Door Sensor — Healthy (Battery OK)<br>✓ Bathroom Sensor — Healthy (Battery OK)<br>✓ Hub Backup Battery — 100% (24-hr target)</p>
+          </div>
+
+          <div class="app-card" style="border-color:var(--green); background:var(--green-pale);">
+            <h4 style="color:var(--green);">Privacy Lock (Permanent)</h4>
+            <p>Zero cameras &bull; Zero continuous audio &bull; Only safety alerts leave the home.</p>
+          </div>
+        `;
+      }
+    }
+
+    // =======================================================
+    // GUIDED STOVE DEMO TOUR
+    // =======================================================
+    function runGuidedTour() {
+      openTab("hub");
+      setHubState("calm");
+      showToast("Demo 1/4: Home starts Calm (zero cameras, local safety active).");
+      setTimeout(() => {
+        setHubState("hazard");
+        showToast("Demo 2/4: Stove stays hot 20 min → Calm voice alerts both rooms.");
+      }, 2200);
+      setTimeout(() => {
+        setHubState("resolved");
+        showToast("Demo 3/4: Senior turns off stove & taps ALL GOOD → Family undisturbed!");
+      }, 4600);
+      setTimeout(() => {
+        openTab("app");
+        setAppScreen("urgent");
+        showToast("Demo 4/4: If unresolved, Optional ₹99/mo* plan calls Family & Flat 4B Neighbour.");
+      }, 7000);
+    }
+
+    // Initialize default views cleanly
+    renderHub();
+    renderApp();
+  </script>
+</body>
+</html>
